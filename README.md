@@ -1,1 +1,77 @@
-# product-workflow-agent
+# Product workflow agent
+
+A pixel art lab where a small team of AI agents takes a product idea from analysis to test cases. You stay in charge: nothing moves to the next agent until you approve or skip the step.
+
+![The lab: a manager's bench at the top, three specialist benches below, and a cat chasing a mouse](docs/lab.png)
+
+## What it does
+
+You describe what you need, such as "find where new investors drop off, write a PRD for the fix, then write its test cases". The manager splits that into jobs, and each specialist does one step.
+
+| Character | Job |
+|---|---|
+| **Meera**, Manager | Splits your request into jobs and gives each step to the right person |
+| **Theo**, Analysis | Finds the main problem in your numbers and suggests likely causes |
+| **Zoya**, PRD | Turns the approved analysis into a product requirements document |
+| **Marcus**, Test cases | Writes test cases from the approved PRD |
+
+You can rename the crew, use your own pictures, change their instructions or add new agents from **Edit the team**.
+
+## How a job moves
+
+```mermaid
+flowchart LR
+  You([Your request]) --> Meera[Meera plans the job]
+  Meera --> Theo[Theo: analysis]
+  Theo --> A{You approve}
+  A --> Zoya[Zoya: PRD]
+  Zoya --> B{You approve}
+  B --> Marcus[Marcus: test cases]
+  Marcus --> C{You approve}
+  C --> Done([Job complete])
+```
+
+1. **You write a request.** You can also paste funnel numbers, one step per line: `step name, users`.
+2. **The manager plans it.** The app sends your request and the list of agents to Claude, which returns a plan. The app checks the plan before showing it.
+3. **You start a step.** That agent gets its own instructions, your numbers and the work you've approved so far.
+4. **You review the result.** Edit it, ask for a redo with feedback, approve it or skip it.
+5. **The next agent takes over.** The character carries the folder to the next bench.
+
+The app calculates the drop-off figures itself, so Claude explains the numbers but doesn't work them out.
+
+When the crew has no work, they mix chemicals, drink coffee, nap and chat. The cat sleeps, plays and chases a mouse. This is only animation and doesn't use Claude.
+
+## Running it
+
+**With Claude:** the full app runs as an artifact on [claude.ai](https://claude.ai), which provides the AI, saving and picture uploads. Each person uses their own Claude account.
+
+**From this repo:** you can see the lab, but the agents can't run and nothing is saved.
+
+```
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+To run the agents outside claude.ai, you would need to add a small server that holds a Claude API key, plus a database. Never put an API key in these files.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `index.html` | The page and its styling |
+| `logic.js` | The agents' instructions, prompts and funnel calculations |
+| `lab.js` | The room, characters, cat, activities and speech bubbles |
+| `app.js` | Buttons, saving and calls to Claude |
+
+## Changing things
+
+- **How an agent thinks:** edit `BUILT_IN` in `logic.js`.
+- **What the crew does when idle:** add to `DOINGS` in `lab.js`.
+- **What they say:** edit `LINES` in `lab.js`.
+- **What the cat does:** `CAT` in `lab.js` sets how long each activity lasts and how often it happens.
+
+## Good to know
+
+- Claude can make mistakes. Review every step, especially anything about regulations or disclosures.
+- The sample numbers are made up. Don't paste confidential company data unless you're allowed to.
