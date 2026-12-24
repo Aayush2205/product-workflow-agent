@@ -131,7 +131,7 @@ function drawBenches() {
 }
 const ROLE = { manager: "Splits your request into jobs and sends each step to the right bench." };
 
-const castForm = id => { const f = desks().find(x => x.id === id), look = LOOKS[f.look] ? f.look : HEROES[id] ? id : "other"; return `<div class="pair">
+const castForm = id => { const f = desks().find(x => x.id === id), look = lookFor(f); return `<div class="pair">
   <div><label for="cn-${id}">Character name</label><input id="cn-${id}" data-cast="${id}" maxlength="24" value="${esc(val("cn-" + id, f.hero))}"></div>
   <div><label for="cl-${id}">Look</label><select id="cl-${id}" data-cast="${id}">${f.pic ? '<option value="pic" selected>My picture</option>' : ""}${Object.entries(LOOKS).map(([k, n]) => `<option value="${k}"${!f.pic && k === look ? " selected" : ""}>${n}</option>`).join("")}</select></div></div>
   ${assets ? `<label for="cp-${id}">Use my own picture</label><input type="file" id="cp-${id}" data-cast="${id}" accept="image/png,image/jpeg,image/webp,image/gif">` : ""}
@@ -283,5 +283,7 @@ async function start(d) {
 hot?.snapshot?.(() => ({ drafts, view, desk, sel, editing, reply: managerCtl ? "" : reply }));
 // What was open before an update comes back; if it can't be read, start fresh.
 const open = async d => { try { await start(d); } catch (e) { console.error(e); try { await start({}); } catch (e2) { console.error(e2); window.showFault?.(); } } };
+// The artists must be credited where people see their work, so this list stays on the page.
+if (typeof CREDITS !== "undefined") $("credits").innerHTML = `<details><summary>Character art credits</summary><p>The crew is built from open-licensed Liberated Pixel Cup art, collected in the <a href="https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator" target="_blank" rel="noopener">Universal LPC character generator</a>. The parts were layered, recoloured and trimmed for this app. The finished characters are shared under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p><ul>${CREDITS.map(c => `<li><b>${esc(c.name)}</b> (${esc(c.for.join(", "))}) by ${esc(c.authors.join(", "))}. Licences: ${esc(c.licenses.join(", "))}. Sources: ${c.urls.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}</a>`).join(" ")}${c.notes.length ? `. Notes: ${esc(c.notes.join(" "))}` : ""}</li>`).join("")}</ul></details>`;
 if (hot?.ready) hot.ready(open); else open(hot?.data);
 }

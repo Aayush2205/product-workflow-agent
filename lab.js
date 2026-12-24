@@ -1,7 +1,9 @@
 // The lab: one room in pixel art, a bench and a character for each agent. Drawing and movement only, no Claude calls.
 const HEROES = { manager: { hero: "Meera" }, analysis: { hero: "Theo" }, prd: { hero: "Zoya" }, tests: { hero: "Marcus" } };
-const LOOKS = { manager: "Top bun and plum coat", analysis: "Red curls and glasses", prd: "Long waves and scarf", tests: "Beard and goggles", other: "Dark bob and headphones" };
-const lookFor = f => Object.hasOwn(LOOKS, f.look) ? f.look : HEROES[f.id] ? f.id : "other";
+const LOOKS = { manager: "Dark bun and wine coat", analysis: "Ginger curls and round glasses", prd: "Messy waves and orange scarf", tests: "Twists, beard and lab coat", other: "Blue-black bob and lab coat", parted: "Swept hair and green coat", braid: "Side braid and teal coat", silver: "Silver hair and long coat" };
+// Agents you add start with one of the four spare looks.
+const SPARE = ["other", "parted", "braid", "silver"];
+const lookFor = f => Object.hasOwn(LOOKS, f.look) ? f.look : HEROES[f.id] ? f.id : SPARE[sum(f.id) % SPARE.length];
 
 // Room size in art pixels. The manager has the raised bench at the top; specialists stand below in work order, three to a row.
 const W = 288, WALL = 64, LANE0 = 78, TOP = 112, FIRST = 198, ROW = 86, GAPS = [96, 192], TICK = 90;
@@ -10,83 +12,40 @@ const roomHeight = n => FIRST + (rowsFor(n) - 1) * ROW + 58;
 const spot = i => { if (!i) return { x: 144, y: TOP, aisle: TOP + 52 }; const y = FIRST + ((i - 1) / 3 | 0) * ROW; return { x: 48 + (i - 1) % 3 * 96, y, aisle: y + 52 }; };
 
 const INK = "#1b2230";
-// skin, its shadow and a warm highlight; hair and its shine; coat, its shadow and lapel; shirt, trousers and shoes
-const STYLE = {
-  manager: { skin: "#a5673f", dim: "#87502f", lip: "#8a2f3c", hair: "#1f1a24", shine: "#433850", coat: "#8b3558", shade: "#6a2542", lapel: "#a94b71", top: "#f6efe2", legs: "#2b2f40", shoe: "#15171f" },
-  analysis: { skin: "#f0c3a0", dim: "#d89f7c", lip: "#b8665a", hair: "#a5431f", shine: "#cf6a35", coat: "#f3f1ea", shade: "#ccd0d1", lapel: "#ffffff", top: "#2d7f86", legs: "#4a5670", shoe: "#6b4128" },
-  prd: { skin: "#d49a6c", dim: "#b57c50", lip: "#a83e45", hair: "#4a2a1c", shine: "#7d4a2d", coat: "#34599a", shade: "#264378", lapel: "#4a72b8", top: "#f6efe2", legs: "#23283a", shoe: "#8b3a2c" },
-  tests: { skin: "#6f4530", dim: "#573322", lip: "#4c2a20", hair: "#1d1a1b", shine: "#6d696b", coat: "#f3f1ea", shade: "#ccd0d1", lapel: "#ffffff", top: "#d2692f", legs: "#3b3f36", shoe: "#2a2320" },
-  other: { skin: "#dfae86", dim: "#c08d66", lip: "#a85a52", hair: "#1c2130", shine: "#3d4765", coat: "#f3f1ea", shade: "#ccd0d1", lapel: "#ffffff", top: "#3f74b5", legs: "#3a3f4d", shoe: "#22242c" }
-};
-const ACCENTS = ["#d9553f", "#3f74b5", "#c98a24", "#a34d83", "#4d8a5c"];
 const sum = s => [...s].reduce((n, c) => n + c.charCodeAt(0), 0);
+// The canvas has three real pixels to each room pixel, and the characters are drawn at two, so they show more detail than the furniture.
+const SHARP = 3;
 
-const sprites = new Map(), pictures = new Map();
-function picture(id) {
-  if (!pictures.has(id)) { const p = { img: new Image(), ok: false }; p.img.onload = () => { p.ok = true; sprites.clear(); if (lab) paint(lab); }; p.img.src = "/_blob/" + encodeURIComponent(id); pictures.set(id, p); }
-  return pictures.get(id);
+const sheets = new Map(), pictures = new Map(), tiles = new Map();
+function load(map, id, src) {
+  if (!map.has(id)) { const p = { img: new Image(), ok: false }; p.img.onload = () => { p.ok = true; if (lab) paint(lab); }; p.img.src = src; map.set(id, p); }
+  return map.get(id);
 }
-// One pose of one character, drawn once and reused. Feet are at (20, 38) in a 40 by 40 tile.
-function sprite(f, pose) {
-  const { arms = "down", step = 0, back = false, blink = false, bob = 0 } = pose, look = lookFor(f);
-  const key = [f.id, look, f.pic, arms, step, back, blink, bob].join();
-  if (sprites.has(key)) return sprites.get(key);
+// Your own picture, shrunk once to pixel art with a dark edge. Feet are at (20, 38) in a 40 by 40 tile.
+function pictureTile(id, img) {
+  if (tiles.has(id)) return tiles.get(id);
   const c = document.createElement("canvas"); c.width = c.height = 40; const g = c.getContext("2d");
-  const r = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(20 + x, 38 + y, w, h); };
-  const p = f.pic && picture(f.pic);
-  if (p?.ok) {
-    const k = Math.min(26 / p.img.width, 31 / p.img.height), w = Math.max(1, Math.round(p.img.width * k)), h = Math.max(1, Math.round(p.img.height * k));
-    g.imageSmoothingQuality = "high"; g.drawImage(p.img, 20 - (w >> 1) + (step === 1 ? 1 : step === 2 ? -1 : 0), 38 - h - (step || bob || arms === "up" ? 1 : 0), w, h);
-  } else {
-    const s = STYLE[look], y = -bob, accent = ACCENTS[sum(f.id) % ACCENTS.length], top = look === "other" ? accent : s.top;
-    // legs and shoes
-    for (const [x, up] of [[-5, step === 1], [1, step === 2]]) { r(x, -7 - up, 4, 6, s.legs); r(x + 3, -7 - up, 1, 6, INK); r(x - (x < 0 ? 1 : 0), -2 - up, 5, 2, s.shoe); }
-    hairBehind(r, look, s, y, back);
-    // coat: shoulders, open front, lapels, pocket and hem
-    r(-6, y - 16, 12, 13, s.coat); r(-7, y - 15, 14, 11, s.coat); r(4, y - 15, 3, 12, s.shade); r(-7, y - 4, 14, 1, s.shade);
-    if (back) { r(0, y - 9, 1, 6, s.shade); r(-4, y - 9, 8, 1, s.shade); }
-    else { r(-2, y - 16, 4, 10, top); r(-3, y - 16, 1, 6, s.lapel); r(2, y - 16, 1, 6, s.lapel); r(-1, y - 6, 2, 3, s.legs); r(-6, y - 8, 3, 1, s.shade); r(-2, y - 7, 4, 1, INK); }
-    // neck, ears and a rounded head
-    r(-2, y - 18, 4, 3, s.dim); r(-5, y - 28, 10, 11, s.skin); r(-6, y - 27, 12, 9, s.skin); r(4, y - 26, 2, 8, s.dim); r(-4, y - 18, 8, 1, s.dim); r(-7, y - 23, 1, 3, s.skin); r(6, y - 23, 1, 3, s.dim);
-    if (!back) {
-      if (blink) { r(-4, y - 22, 2, 1, INK); r(2, y - 22, 2, 1, INK); }
-      else { r(-4, y - 23, 2, 2, "#fff"); r(-3, y - 23, 1, 2, INK); r(2, y - 23, 2, 2, "#fff"); r(2, y - 23, 1, 2, INK); }
-      r(-4, y - 25, 2, 1, s.hair); r(2, y - 25, 2, 1, s.hair); r(0, y - 21, 1, 1, s.dim); r(-1, y - 19, 3, 1, s.lip);
-    }
-    hairFront(r, look, s, y, back, accent);
-    limbs(r, y, arms, s.coat, s.skin);
-  }
-  // A dark edge around the shape keeps characters readable against the room.
+  const k = Math.min(26 / img.width, 31 / img.height), w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k));
+  g.imageSmoothingQuality = "high"; g.drawImage(img, 20 - (w >> 1), 38 - h, w, h);
   const o = document.createElement("canvas"); o.width = o.height = 40; const q = o.getContext("2d");
   for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) q.drawImage(c, dx, dy);
   q.globalCompositeOperation = "source-in"; q.fillStyle = INK; q.fillRect(0, 0, 40, 40); q.globalCompositeOperation = "source-over"; q.drawImage(c, 0, 0);
-  sprites.set(key, o); return o;
+  tiles.set(id, o); return o;
 }
-// Hair is drawn in two layers, so long hair falls behind the shoulders.
-function hairBehind(r, look, s, y, back) {
-  if (look === "prd" && !back) { r(-8, y - 26, 16, 14, s.hair); r(-9, y - 20, 3, 9, s.hair); r(6, y - 20, 3, 9, s.hair); r(-8, y - 18, 1, 6, s.shine); }
-  if (look === "other" && !back) r(-7, y - 26, 14, 10, s.hair);
-}
-function hairFront(r, look, s, y, back, accent) {
-  const cap = (h, col = s.hair) => { r(-5, y - 30, 10, 2, col); r(-7, y - 28, 14, h, col); };
-  if (look === "manager") { r(-3, y - 34, 6, 5, s.hair); r(-2, y - 35, 4, 1, s.hair); r(-2, y - 33, 2, 1, s.shine); r(-3, y - 30, 6, 1, "#e0a92e"); cap(back ? 9 : 2); r(-7, y - 27, 2, 4, s.hair); r(5, y - 27, 2, 4, s.hair); r(-4, y - 29, 5, 1, s.shine); if (!back) { r(-7, y - 20, 1, 2, "#e0a92e"); r(6, y - 20, 1, 2, "#e0a92e"); } }
-  if (look === "analysis") { cap(back ? 8 : 2); for (const [x, h] of [[-8, 27], [-7, 30], [-4, 32], [0, 31], [3, 32], [5, 29], [6, 26]]) r(x, y - h, 3, 4, s.hair); for (const [x, h] of [[-6, 29], [-3, 31], [1, 30], [4, 31], [-7, 26], [7, 25]]) r(x, y - h, 1, 1, s.shine);
-    if (!back) { const g = "#26303f"; r(-5, y - 24, 4, 1, g); r(1, y - 24, 4, 1, g); r(-5, y - 21, 4, 1, g); r(1, y - 21, 4, 1, g); for (const x of [-5, -2, 1, 4]) r(x, y - 23, 1, 2, g); r(-1, y - 23, 2, 1, g); r(-4, y - 20, 1, 1, "#d98a68"); r(4, y - 20, 1, 1, "#d98a68"); } }
-  if (look === "prd") { cap(back ? 15 : 2); if (back) { r(-6, y - 14, 12, 3, s.hair); r(-3, y - 26, 1, 12, s.shine); r(2, y - 24, 1, 10, s.shine); } else { r(-7, y - 27, 3, 5, s.hair); r(-4, y - 27, 3, 1, s.hair); r(5, y - 27, 2, 7, s.hair); r(0, y - 29, 4, 1, s.shine); r(-4, y - 17, 8, 3, "#e0633f"); r(-4, y - 15, 8, 1, "#b84a2b"); r(1, y - 14, 3, 5, "#e0633f"); r(1, y - 10, 3, 1, "#f6efe2"); } }
-  if (look === "tests") { r(-5, y - 29, 10, 1, s.hair); r(-6, y - 28, 12, back ? 8 : 2, s.hair); r(-3, y - 29, 3, 1, s.shine); r(-6, y - 26, 1, 3, s.hair); r(5, y - 26, 1, 3, s.hair);
-    if (!back) { r(-6, y - 21, 2, 4, s.hair); r(4, y - 21, 2, 4, s.hair); r(-5, y - 18, 10, 2, s.hair); r(-3, y - 20, 7, 1, s.hair); r(-3, y - 16, 6, 1, s.hair); r(-1, y - 19, 3, 1, s.lip); r(-2, y - 17, 1, 1, s.shine); r(1, y - 17, 1, 1, s.shine); r(-4, y - 28, 3, 2, "#9fdcd6"); r(1, y - 28, 3, 2, "#9fdcd6"); r(-1, y - 28, 2, 1, "#3b4644"); r(-6, y - 28, 2, 1, "#3b4644"); r(4, y - 28, 2, 1, "#3b4644"); } }
-  if (look === "other") { cap(back ? 11 : 2); if (!back) { r(-6, y - 27, 12, 2, s.hair); r(-7, y - 26, 2, 8, s.hair); r(5, y - 26, 2, 8, s.hair); } r(-3, y - 29, 5, 1, s.shine); r(-6, y - 31, 12, 1, accent); r(-8, y - 30, 2, 5, accent); r(6, y - 30, 2, 5, accent); r(-9, y - 25, 3, 5, accent); r(6, y - 25, 3, 5, accent); }
-}
-function limbs(r, y, arms, sleeve, hand) {
-  const down = x => { r(x, y - 15, 3, 8, sleeve); r(x, y - 7, 3, 2, hand); };
-  if (arms === "up") { down(-9); r(6, y - 23, 3, 10, sleeve); r(6, y - 26, 3, 3, hand); }
-  else if (arms === "cheer") { r(-9, y - 23, 3, 10, sleeve); r(-9, y - 26, 3, 3, hand); r(6, y - 23, 3, 10, sleeve); r(6, y - 26, 3, 3, hand); }
-  else if (arms === "a" || arms === "b") { const a = arms === "a" ? 0 : 2; r(-9, y - 15, 3, 5, sleeve); r(-9, y - 11 + a, 5, 2, hand); r(6, y - 15, 3, 5, sleeve); r(4, y - 9 - a, 5, 2, hand); }
-  else if (arms === "carry") { r(-8, y - 14, 3, 5, sleeve); r(5, y - 14, 3, 5, sleeve); r(-5, y - 13, 10, 7, "#ef5b4c"); r(-5, y - 14, 4, 1, "#ef5b4c"); r(-3, y - 11, 6, 1, "#fff"); r(-3, y - 9, 4, 1, "#fff"); r(-6, y - 9, 2, 2, hand); r(4, y - 9, 2, 2, hand); }
-  else if (arms === "sip") { down(-9); r(6, y - 15, 3, 4, sleeve); r(4, y - 18, 3, 3, hand); r(2, y - 20, 4, 4, "#fff"); }
-  else if (arms === "hold") { r(-8, y - 14, 3, 5, sleeve); r(5, y - 14, 3, 5, sleeve); r(-6, y - 10, 3, 2, hand); r(3, y - 10, 3, 2, hand); }
-  else if (arms === "reach") { down(-9); r(6, y - 15, 6, 3, sleeve); r(12, y - 15, 2, 3, hand); }
-  else { down(-9); down(6); }
+// Each sheet in crew/ is a grid of 64-pixel frames. Rows 0 to 3 are walking up, left, down and right; the rest are arm poses,
+// first seen from the back, then from the front. These are [row, column] for each pose.
+const FRONT = { down: [2, 0], blink: [5, 7], a: [7, 4], b: [7, 5], hold: [7, 1], sip: [5, 2], up: [5, 5], cheer: [5, 6], reach: [9, 5] };
+const BACK = { down: [0, 0], blink: [0, 0], a: [6, 4], b: [6, 5], hold: [6, 1], sip: [6, 1], up: [4, 5], cheer: [4, 6], reach: [8, 5] };
+const WALK = { up: 0, left: 1, down: 2, right: 3 };
+// Draws one character with their feet at (x, y). `crop` leaves the legs out when they are sitting.
+function drawPerson(g, f, x, y, { arms = "down", back = false, blink = false, bob = 0, low = 0, walk = "", beat = 0 }, crop) {
+  const pic = f.pic && load(pictures, f.pic, "/_blob/" + encodeURIComponent(f.pic));
+  if (pic?.ok) { const h = crop ? 34 : 40 - low; g.drawImage(pictureTile(f.pic, pic.img), 0, 0, 40, h, x - 20 + (walk ? beat % 2 : 0), y - 38 + low - bob - (walk && beat % 2 ? 1 : 0), 40, h); return; }
+  const look = lookFor(f), sheet = load(sheets, look, `crew/${look}.png`);
+  if (!sheet.ok) { g.fillStyle = "rgba(27,34,48,.35)"; g.fillRect(x - 6, y - 30, 12, 30); return; }
+  const [row, col] = walk ? [WALK[walk], 1 + beat % 8] : (back ? BACK : FRONT)[blink && arms === "down" ? "blink" : arms];
+  const h = crop ? 54 : 64 - low, k = 2 / SHARP;
+  g.drawImage(sheet.img, col * 64, row * 64, 64, h, x - 32 * k, y - 62 * k + low * k - bob, 64 * k, h * k);
 }
 
 // The room itself never changes, so it is drawn once. An industrial chemistry lab somewhere hot and dry.
@@ -157,7 +116,7 @@ const note = (p, x, y) => { p(x, y, 1, 5, INK); p(x, y, 3, 1, INK); p(x - 2, y +
 const glass = (p, x, y, col, k) => { p(x + 2, y - 2, 4, 3, "#dff3f0"); p(x, y + 1, 8, 7, "#dff3f0"); p(x, y + 3, 8, 5, col); p(x + 1 + k % 6, y + 6 - k % 4, 1, 1, "#fff"); };
 const DOINGS = {
   pour: { at: "home", chem: 1, for: 46, busy: 1, pose: k => ({ arms: "hold", bob: beat(k, 8) ? 1 : 0 }), prop: (p, k) => { p(4, -17, 5, 6, "#dff3f0"); p(4, -14, 5, 3, "#a57bd0"); if (k % 9 < 5) p(1, -12 + k % 3, 1, 4, "#a57bd0"); p(-6, -10, 7, 5, "#dff3f0"); p(-6, -5 - Math.min(4, k / 10 | 0), 7, Math.min(4, k / 10 | 0), "#a57bd0"); if (k > 34) steam(p, -5, -14, k); } },
-  shake: { at: "home", chem: 1, for: 34, pose: k => ({ arms: "up", bob: beat(k, 2) ? 1 : 0 }), prop: (p, k) => { const d = beat(k, 2) ? 0 : 2; p(7 + d, -33, 3, 8, "#dff3f0"); p(7 + d, -30, 3, 5, k > 22 ? "#ef5b4c" : "#e0a92e"); } },
+  shake: { at: "home", chem: 1, for: 34, pose: k => ({ arms: "up", bob: beat(k, 2) ? 1 : 0 }), prop: (p, k) => { const d = beat(k, 2) ? 0 : 2; p(11 + d, -32, 3, 8, "#dff3f0"); p(11 + d, -29, 3, 5, k > 22 ? "#ef5b4c" : "#e0a92e"); } },
   type: { at: "home", for: 50, busy: 1, pose: k => ({ arms: beat(k) ? "a" : "b" }) },
   notes: { at: "home", for: 44, pose: k => ({ arms: "hold", bob: beat(k, 12) ? 1 : 0 }), prop: (p, k) => { p(-5, -14, 10, 9, "#7b5733"); p(-4, -13, 8, 7, "#fff"); p(-3, -12, 1 + k % 6, 1, INK); p(-3, -10, 5, 1, "#87908e"); p(2 + k % 3, -11, 1, 4, "#ef5b4c"); } },
   bang: { at: "home", chem: 1, for: 40, pose: k => k < 14 ? { arms: "hold" } : { arms: k < 22 ? "cheer" : "down" }, prop: (p, k) => { if (k < 14) { p(-3, -12, 7, 5, "#dff3f0"); p(-3, -10, 7, 3, beat(k, 2) ? "#ef5b4c" : "#e0a92e"); steam(p, -2, -14, k); } else { const d = k - 14; if (d < 14) for (let j = 0; j < 9; j++) p(-3 + Math.round(Math.sin(j * 2.4) * (4 + d)), -20 + Math.round(Math.cos(j * 2.4) * (3 + d * .6)) - (d >> 1), 6 - (d >> 2), 6 - (d >> 2), j % 3 ? "#57504a" : "#ef9b4c"); p(-5, -24, 3, 2, "#3a322d"); p(1, -20, 4, 2, "#3a322d"); p(-3, -18, 2, 1, "#3a322d"); } } },
@@ -166,20 +125,20 @@ const DOINGS = {
   foam: { at: "home", chem: 1, for: 56, pose: k => k < 14 ? { arms: "reach" } : { arms: "cheer", bob: beat(k, 4) ? 1 : 0 }, prop: (p, k) => { p(13, -20, 6, 10, "#dff3f0"); p(13, -14, 6, 4, "#6b8f4e"); if (k < 14) return p(15, -25 + k % 6, 2, 2, "#e0a92e"); const h = Math.min(12, k - 14), c = ["#f7d774", "#fff2c4"]; for (let j = 0; j < h; j++) p(12 - (j % 3) + (k + j) % 2, -21 - j, 7 + j % 3, 2, c[j % 2]); p(10, -17, 3, Math.min(8, h), c[0]); p(19, -18, 3, Math.min(8, h), c[1]); } },
   fog: { at: "home", chem: 1, for: 58, pose: k => ({ arms: "hold", bob: beat(k, 12) ? 1 : 0 }), prop: (p, k) => { p(-6, -13, 12, 7, "#47706c"); p(-6, -13, 12, 2, "#dff3f0"); for (let j = 0; j < 8; j++) { const d = (k + j * 5) % 20; p(-6 + (j * 5) % 12 + (j % 2 ? d >> 1 : -(d >> 1)), -13 + (d >> 2), 5, 2, `rgba(255,255,255,${.9 - d / 26})`); } } },
   mix: { at: "home", chem: 1, busy: 1, for: 54, pose: k => ({ arms: beat(k) ? "a" : "b" }), prop: (p, k) => { p(-6, -15, 12, 9, INK); p(-5, -14, 10, 7, "#dff3f0"); p(-5, -12, 10, 5, k < 18 ? "#e0a92e" : k < 36 ? "#d9774a" : "#a57bd0"); p(-3 + [0, 2, 4, 2][k % 4], -20, 1, 11, "#fff"); p(-3 + k % 5, -11, 1, 1, "#fff"); } },
-  tubes: { at: "lane", chem: 1, slide: 1, for: 60, pose: k => ({ arms: "hold", step: 1 + (k >> 2) % 2 }), prop: (p, k) => { p(-7, -11, 14, 3, "#a5794c"); ["#ef5b4c", "#e0a92e", "#a57bd0", "#6b8f4e"].forEach((c, j) => { p(-6 + j * 3, -17, 2, 6, "#dff3f0"); p(-6 + j * 3, -14 + (k >> 2) % 2, 2, 3, c); }); } },
+  tubes: { at: "lane", chem: 1, slide: 1, for: 60, pose: k => ({ arms: "hold" }), prop: (p, k) => { p(1, -11, 14, 3, "#a5794c"); ["#ef5b4c", "#e0a92e", "#a57bd0", "#6b8f4e"].forEach((c, j) => { p(2 + j * 3, -17, 2, 6, "#dff3f0"); p(2 + j * 3, -14 + (k >> 2) % 2, 2, 3, c); }); } },
   board: { at: [[104, LANE0], [128, LANE0]], for: 60, pose: k => ({ arms: beat(k) ? "up" : "reach", back: true }), prop: (p, k) => { for (let j = 0; j < Math.min(4, k / 13 | 0); j++) p(-6, -48 + j * 3, 12 - j * 2, 1, "#ef5b4c"); } },
   tank: { chem: 1, at: [[50, LANE0], [74, LANE0]], for: 48, pose: k => ({ arms: beat(k, 6) ? "up" : "reach", back: true }), prop: (p, k) => { p(-2 + k % 4, -34, 1, 3, "#ef5b4c"); steam(p, 8, -52, k); steam(p, 12, -50, k + 2); } },
   hood: { chem: 1, at: [[240, LANE0]], for: 52, pose: k => ({ arms: beat(k) ? "a" : "b", back: true }), prop: (p, k) => { p(-9, -58, 20, 1, beat(k, 4) ? "#7ff0df" : "#e8f7f3"); steam(p, -5, -48, k); steam(p, 4, -48, k + 3); } },
   jars: { at: [[196, LANE0], [212, LANE0]], for: 36, pose: k => k < 20 ? { arms: "up", back: true } : { arms: "hold" }, prop: (p, k) => { if (k >= 20) { p(-3, -14, 6, 8, "#dff3f0"); p(-3, -10, 6, 4, "#6b8f4e"); p(-2, -16, 4, 2, "#3b4644"); } } },
-  coffee: { at: [[264, LANE0]], for: 48, pose: k => k < 16 ? { arms: "reach", back: true } : { arms: beat(k, 14) ? "sip" : "hold" }, prop: (p, k) => { if (k >= 16) steam(p, 2, -24, k); } },
+  coffee: { at: [[264, LANE0]], for: 48, pose: k => k < 16 ? { arms: "reach", back: true } : { arms: beat(k, 14) ? "sip" : "hold" }, prop: (p, k) => { if (k < 16) return; const y = beat(k, 14) ? -19 : -13; p(-3, y - 1, 6, 6, INK); p(-2, y, 4, 4, "#fff"); steam(p, -2, y - 4, k); } },
   sweep: { at: "lane", for: 64, slide: 1, pose: k => ({ arms: "hold", bob: beat(k, 6) ? 1 : 0 }), prop: (p, k) => { const d = beat(k, 6) ? 0 : 3; for (let j = 0; j < 16; j++) p(6 + (j * (4 + d) >> 4), -16 + j, 1, 1, "#a5794c"); p(8 + d, -1, 7, 3, "#e0a92e"); p(17 + d, -1 - k % 3, 1, 1, "#857d6e"); } },
-  dance: { at: "lane", for: 50, pose: k => ({ arms: k % 12 < 6 ? "cheer" : beat(k) ? "up" : "hold", bob: beat(k, 4) ? 2 : 0, step: 1 + (k >> 1) % 2 }), prop: (p, k) => { p(-7, -23, 2, 4, "#ef5b4c"); p(5, -23, 2, 4, "#ef5b4c"); note(p, 13, -32 - k % 8); if (k % 16 > 7) note(p, -13, -28 - k % 6); } },
-  plane: { at: "lane", for: 42, pose: k => ({ arms: k < 10 ? "up" : "down" }), prop: (p, k) => { const d = k < 10 ? 0 : (k - 10) * 4; p(8 + d, -28 - Math.round(Math.sin(d / 18) * 6), 6, 1, "#fff"); p(8 + d, -27 - Math.round(Math.sin(d / 18) * 6), 3, 2, "#dfe5ea"); } },
-  phone: { at: "lane", for: 56, slide: 1, pose: k => ({ arms: "sip", bob: beat(k, 8) ? 1 : 0 }), prop: (p, k) => { p(4, -23, 3, 5, INK); p(10, -36, 14, 9, INK); p(11, -35, 12, 7, "#fff"); for (let j = 0; j <= (k >> 2) % 3; j++) p(13 + j * 3, -32, 2, 2, INK); } },
-  drum: { at: "lane", for: 60, slide: 2, pose: k => ({ arms: "reach", step: 1 + (k >> 1) % 2 }), prop: (p, k) => { p(13, -15, 16, 16, INK); p(14, -14, 14, 14, "#b5652f"); p(16 + (k >> 1) % 4 * 2, -12, 3, 3, "#e8dfc8"); p(20, -8, 2, 2, INK); } },
+  dance: { at: "lane", for: 50, pose: k => ({ arms: k % 12 < 6 ? "cheer" : beat(k) ? "up" : "hold", bob: beat(k, 4) ? 2 : 0 }), prop: (p, k) => { p(-9, -26, 3, 5, "#ef5b4c"); p(6, -26, 3, 5, "#ef5b4c"); note(p, 13, -32 - k % 8); if (k % 16 > 7) note(p, -13, -28 - k % 6); } },
+  plane: { at: "lane", for: 42, pose: k => ({ arms: k < 10 ? "up" : "down" }), prop: (p, k) => { const d = k < 10 ? 0 : (k - 10) * 4; p(12 + d, -28 - Math.round(Math.sin(d / 18) * 6), 6, 1, "#fff"); p(12 + d, -27 - Math.round(Math.sin(d / 18) * 6), 3, 2, "#dfe5ea"); } },
+  phone: { at: "lane", for: 56, slide: 1, pose: k => ({ arms: "sip", bob: beat(k, 8) ? 1 : 0 }), prop: (p, k) => { p(3, -25, 2, 5, INK); p(3, -18, 2, 3, INK); p(10, -36, 14, 9, INK); p(11, -35, 12, 7, "#fff"); for (let j = 0; j <= (k >> 2) % 3; j++) p(13 + j * 3, -32, 2, 2, INK); } },
+  drum: { at: "lane", for: 60, slide: 2, pose: k => ({ arms: "reach" }), prop: (p, k) => { p(8, -15, 16, 16, INK); p(9, -14, 14, 14, "#b5652f"); p(11 + (k >> 1) % 4 * 2, -12, 3, 3, "#e8dfc8"); p(15, -8, 2, 2, INK); } },
   sofa: { at: [[228, TOP + 8], [252, TOP + 8]], for: 80, sit: 1, pose: k => ({ arms: "down", blink: true, bob: beat(k, 24) ? 1 : 0 }), prop: (p, k) => { const y = -30 - k % 12, x = 7 + (k % 12 >> 2); p(x, y, 5, 1, "#fff"); p(x + 2, y + 1, 1, 1, "#fff"); p(x + 1, y + 2, 1, 1, "#fff"); p(x, y + 3, 5, 1, "#fff"); } },
   read: { at: [[228, TOP + 8], [252, TOP + 8]], for: 70, sit: 1, pose: () => ({ arms: "hold" }), prop: (p, k) => { p(-6, -14, 12, 7, "#a34d83"); p(-5, -13, 5, 5, "#fff"); p(1, -13, k % 20 < 3 ? 2 : 4, 5, "#fff"); } },
-  cat: { at: "cat", for: 44, pose: k => ({ arms: "reach", bob: 0, step: 0, low: beat(k, 6) }), prop: (p, k) => { const y = -20 - k % 9; p(16, y, 2, 2, "#ef5b4c"); p(19, y, 2, 2, "#ef5b4c"); p(16, y + 2, 5, 1, "#ef5b4c"); p(17, y + 3, 3, 1, "#ef5b4c"); p(18, y + 4, 1, 1, "#ef5b4c"); } },
+  cat: { at: "cat", for: 44, pose: k => ({ arms: "reach", low: beat(k, 6) }), prop: (p, k) => { const y = -20 - k % 9; p(16, y, 2, 2, "#ef5b4c"); p(19, y, 2, 2, "#ef5b4c"); p(16, y + 2, 5, 1, "#ef5b4c"); p(17, y + 3, 3, 1, "#ef5b4c"); p(18, y + 4, 1, 1, "#ef5b4c"); } },
   water: { at: "plant", for: 34, pose: () => ({ arms: "reach" }), prop: (p, k) => { p(12, -17, 7, 6, "#47706c"); p(19, -16, 3, 2, "#47706c"); p(21, -13 + k % 5, 1, 2, "#7fc4d8"); p(23, -11 + (k + 2) % 5, 1, 2, "#7fc4d8"); } },
   inspect: { at: "crew", for: 40, only: "manager", pose: k => ({ arms: "hold", back: k % 20 < 9, bob: beat(k, 10) ? 1 : 0 }), prop: (p, k) => { if (k % 20 >= 9) { p(-5, -14, 10, 9, "#7b5733"); p(-4, -13, 8, 7, "#fff"); p(-2, -10, 1, 2, "#4d8a5c"); p(-1, -9, 1, 2, "#4d8a5c"); p(0, -11, 1, 3, "#4d8a5c"); } } }
 };
@@ -201,14 +160,19 @@ const lanes = n => [LANE0, TOP + 52, ...Array.from({ length: rowsFor(n) }, (_, r
 
 function buildLab(el, list) {
   const n = list.length, H = roomHeight(n);
-  el.innerHTML = `<canvas width="${W}" height="${H}" aria-hidden="true"></canvas>${list.map((f, i) => { const s = spot(i), role = f.hero === f.name ? "" : f.name;
+  el.innerHTML = `<canvas width="${W * SHARP}" height="${H * SHARP}" aria-hidden="true"></canvas>${list.map((f, i) => { const s = spot(i), role = f.hero === f.name ? "" : f.name;
     return `<button class="desk" data-a="desk" data-f="${esc(f.id)}" style="left:${(s.x - 42) / W * 100}%;top:${(s.y - 34) / H * 100}%;width:${84 / W * 100}%;height:${52 / H * 100}%"><span class="tag"><b>${esc(f.hero)}</b>${role ? `<span>${esc(role)}</span>` : ""}</span><em class="sr"></em></button>`; }).join("")}
-    <canvas class="front" width="${W}" height="${H}" aria-hidden="true"></canvas>${list.map((f, i) => { const s = spot(i); return `<span class="say" style="left:${s.x / W * 100}%;bottom:${(H - s.y + 39) / H * 100}%" hidden></span>`; }).join("")}${list.map(() => '<span class="say talk" aria-hidden="true" hidden></span>').join("")}`;
+    <canvas class="front" width="${W * SHARP}" height="${H * SHARP}" aria-hidden="true"></canvas>${list.map((f, i) => { const s = spot(i); return `<span class="say" style="left:${s.x / W * 100}%;bottom:${(H - s.y + 39) / H * 100}%" hidden></span>`; }).join("")}${list.map(() => '<span class="say talk" aria-hidden="true" hidden></span>').join("")}`;
   const [canvas, front] = el.querySelectorAll("canvas"), old = lab;
-  lab = { el, canvas, list, n, g: canvas.getContext("2d"), g2: front.getContext("2d"), room: drawRoom(n), t: 0, talks: el.querySelectorAll(".talk"), quiet: 40, job: old?.job, target: old?.target, folder: old?.folder ?? null, party: 0,
+  lab = { el, canvas, list, n, H, g: canvas.getContext("2d"), g2: front.getContext("2d"), room: drawRoom(n), t: 0, talks: el.querySelectorAll(".talk"), quiet: 40, job: old?.job, target: old?.target, folder: old?.folder ?? null, party: 0,
     crew: list.map((f, i) => ({ f, i, state: "off", x: spot(i).x, y: spot(i).y, path: [], wave: 0, k: 0 })), cat: { x: 150, y: TOP + 52, path: [], act: "sit", k: 0, long: 30, dir: 1 } };
-  sprites.clear(); clearInterval(timer); timer = setInterval(() => { if (!document.hidden && !still()) { move(lab); paint(lab); } }, TICK);
+  for (const g of [lab.g, lab.g2]) { g.scale(SHARP, SHARP); g.imageSmoothingEnabled = false; }
+  fit(); clearInterval(timer); timer = setInterval(() => { if (!document.hidden && !still()) { move(lab); paint(lab); } }, TICK);
 }
+
+// Keep hard pixel edges when the lab is shown at full size or larger, and smooth it when it is shrunk to fit.
+const fit = () => { if (lab) lab.el.style.setProperty("--px", lab.el.clientWidth * devicePixelRatio < W * SHARP ? "auto" : "pixelated"); };
+addEventListener("resize", fit);
 
 // Everyone keeps to the open lanes and the two gaps between benches, so nobody walks through furniture.
 function route(L, a, x, y) {
@@ -281,10 +245,11 @@ function move(L) {
     if (a.wave) a.wave--;
     if (a.path.length) {
       const [x, y] = a.path[0], v = a.carry || onJob(a) ? 5 : 3, dx = x - a.x, dy = y - a.y;
+      a.face = dx ? dx > 0 ? "right" : "left" : dy < 0 ? "up" : "down";
       if (dx) a.x += Math.sign(dx) * Math.min(v, Math.abs(dx)); else if (dy) a.y += Math.sign(dy) * Math.min(v, Math.abs(dy));
-      a.back = !dx && dy < 0; if (a.x === x && a.y === y) a.path.shift(); if (a.path.length) continue;
+      if (a.x === x && a.y === y) a.path.shift(); if (a.path.length) continue;
     }
-    a.back = false; a.k++;
+    a.k++;
     if (a.then) { const f = a.then; a.then = null; f(); continue; }
     if (onJob(a)) { if (!isHome(a)) goHome(L, a); continue; }
     if (L.party) continue;
@@ -342,20 +307,21 @@ function person(g, L, a) {
   const walking = a.path.length > 0, b = L.t + a.i * 3, d = !walking && DOINGS[a.doing];
   const p = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(a.x + (flip ? -x - w : x), a.y + y, w, h); };
   let pose = { arms: "down", bob: 0 }, prop = null, flip = false, sit = false;
-  if (a.carry) pose = { arms: "carry" };
-  else if (L.party && !walking) pose = { arms: "cheer", bob: b % 4 < 2 ? 2 : 0 };
+  if (a.carry) { // the job folder, held out in front; hidden when they walk away from us
+    const side = a.face === "left" || a.face === "right"; flip = a.face === "left";
+    if (a.face !== "up") prop = () => { const x = side ? 1 : -5, w = side ? 8 : 10; p(x - 1, -17, w + 2, 10, INK); p(x, -16, w, 8, "#ef5b4c"); p(x + 2, -14, w - 4, 1, "#fff"); p(x + 2, -12, w - 5, 1, "#fff"); };
+  } else if (L.party && !walking) pose = { arms: b % 4 < 2 ? "cheer" : "up", bob: b % 4 < 2 ? 2 : 0 };
   else if (!walking && a.state === "running") { // at work: a mix of typing, pouring and note-taking
     const w = DOINGS[["type", "pour", "mix", "drip"][(L.t / 34 + a.i | 0) % 4]], k = L.t % 34 * (w.for > 60 ? 2 : 1); pose = w.pose(k); prop = () => w.prop?.(p, k);
-  } else if (!walking && a.state === "review" || a.wave) pose = { arms: "up", bob: b % 6 < 3 ? 1 : 0 };
-  else if (d) { pose = { ...d.pose(a.k) }; prop = () => d.prop?.(p, a.k); sit = d.sit; flip = a.dir < 0 && (d.slide || a.doing === "plane"); }
-  if (walking) pose.step = 1 + (b >> 1) % 2, pose.back = a.back;
-  const low = pose.low ? 2 : 0, img = sprite(a.f, { blink: (b * 7 + a.i * 11) % 230 < 14, ...pose });
-  if (!sit) { g.fillStyle = "rgba(27,34,48,.3)"; g.fillRect(a.x - 7, a.y - 1, 14, 2); }
-  g.save(); g.translate(a.x, 0); if (flip) g.scale(-1, 1); g.drawImage(img, 0, 0, 40, sit ? 34 : 40 - low, -20, a.y - 38 + low, 40, sit ? 34 : 40 - low); g.restore();
+  } else if (!walking && a.state === "review" || !walking && a.wave) pose = { arms: "up", bob: b % 6 < 3 ? 1 : 0 };
+  else if (d) { pose = { ...d.pose(a.k) }; prop = () => d.prop?.(p, a.k); sit = d.sit; flip = a.dir < 0 && (d.slide || a.doing === "plane"); if (d.slide) pose.walk = flip ? "left" : "right"; }
+  if (walking) pose.walk = a.face || "down";
+  if (!sit) { g.fillStyle = "rgba(27,34,48,.3)"; g.fillRect(a.x - 8, a.y - 1, 16, 2); }
+  drawPerson(g, a.f, a.x, a.y, { blink: (b * 7 + a.i * 11) % 230 < 14, beat: d?.slide === 1 ? b >> 1 : b, ...pose, low: pose.low ? 3 : 0 }, sit);
   prop?.();
 }
 function paint(L) {
-  const { g, g2, t } = L; g.drawImage(L.room, 0, 0); g2.clearRect(0, 0, W, L.canvas.height);
+  const { g, g2, t } = L; g.drawImage(L.room, 0, 0); g2.clearRect(0, 0, W, L.H);
   const px = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
   // the room is never quite still: gauges, a warning light, steam from the ducts
   px(47 + (t >> 3) % 3, 43, 1, 3, "#ef5b4c"); px(71 + (t >> 2) % 3, 43, 1, 3, "#ef5b4c"); if (t % 14 < 7) px(163, 11, 6, 3, "#ffd45e");
@@ -367,10 +333,10 @@ function paint(L) {
   // Anyone out on the floor is drawn above the name plates, so they are never cut off.
   const cat = { y: L.cat.y + 3, draw: () => drawCat(g2, L) };
   [cat, ...L.crew.filter(a => !behind.includes(a)).map(a => ({ y: a.y, draw: () => person(g2, L, a) }))].sort((a, b) => a.y - b.y).forEach(o => o.draw());
-  if (L.party) for (let k = 0; k < 60; k++) { g2.fillStyle = ["#ef5b4c", "#f7d774", "#1f8a83", "#a57bd0"][k % 4]; g2.fillRect((k * 53 + 11) % W, (k * 29 + (40 - L.party) * (3 + k % 3)) % L.canvas.height, 2, 2); }
+  if (L.party) for (let k = 0; k < 60; k++) { g2.fillStyle = ["#ef5b4c", "#f7d774", "#1f8a83", "#a57bd0"][k % 4]; g2.fillRect((k * 53 + 11) % W, (k * 29 + (40 - L.party) * (3 + k % 3)) % L.H, 2, 2); }
   L.crew.forEach((a, i) => {
     const b = L.talks[i]; b.hidden = !a.talk; if (!a.talk) return;
-    const x = Math.max(16, Math.min(84, a.x / W * 100)), H = L.canvas.height;
+    const x = Math.max(16, Math.min(84, a.x / W * 100)), H = L.H;
     if (b.textContent !== a.line) b.textContent = a.line;
     b.style.left = x + "%"; b.style.bottom = (H - a.y + 40) / H * 100 + "%"; b.style.setProperty("--tail", (a.x / W * 100 - x) / 100 * L.el.clientWidth + "px");
   });

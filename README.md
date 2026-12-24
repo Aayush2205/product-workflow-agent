@@ -63,6 +63,8 @@ To run the agents outside claude.ai, you would need to add a small server that h
 | `logic.js` | The agents' instructions, prompts and funnel calculations |
 | `lab.js` | The room, characters, cat, activities and speech bubbles |
 | `app.js` | Buttons, saving and calls to Claude |
+| `crew/` | The character pictures, with their [credits](crew/CREDITS.md) |
+| `credits.js` | The artist credits shown at the bottom of the app |
 
 ## Changing things
 
@@ -70,6 +72,14 @@ To run the agents outside claude.ai, you would need to add a small server that h
 - **What the crew does when idle:** add to `DOINGS` in `lab.js`.
 - **What they say:** edit `LINES` in `lab.js`.
 - **What the cat does:** `CAT` in `lab.js` sets how long each activity lasts and how often it happens.
+
+- **How the crew looks:** pick from eight looks in **Edit the team**. Each one is a sheet of poses in `crew/`.
+
+## Art credits
+
+The characters are built from open-licensed pixel art made for the [Liberated Pixel Cup](https://lpc.opengameart.org), using parts from the [Universal LPC Spritesheet Character Generator](https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator). Every artist, licence and source is listed in [crew/CREDITS.md](crew/CREDITS.md).
+
+The pictures in `crew/` are shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). If you reuse them, keep the credits and use the same licence. The room, the cat and the objects are drawn by the code in `lab.js`.
 
 ## Good to know
 

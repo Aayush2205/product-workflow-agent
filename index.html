@@ -52,7 +52,7 @@ header button{border-color:#fff}header button.go{background:#fff;color:#13242e;b
 #panel{background:var(--land);border-radius:0;padding:22px clamp(16px,2.4vw,30px);box-shadow:0 0 0 4px #1b2230;scroll-margin-top:12px}
 #panel h2{margin-bottom:2px}
 #lab{position:relative;box-shadow:0 0 0 4px #1b2230;scroll-margin-top:12px}
-#lab canvas{display:block;width:100%;image-rendering:pixelated}
+#lab canvas{display:block;width:100%;image-rendering:var(--px,pixelated)}
 .desk{position:absolute;min-height:0;padding:0;border:0;color:#fff;font-weight:400}
 .desk.sel::before,.desk:hover::before{content:"";position:absolute;inset:0;border:4px solid #ffd45e;clip-path:polygon(0 0,18% 0,18% 100%,0 100%,0 0,82% 0,100% 0,100% 100%,82% 100%,82% 0)}
 .desk:hover:not(.sel)::before{border-color:#fff}
@@ -68,6 +68,7 @@ header button{border-color:#fff}header button.go{background:#fff;color:#13242e;b
 .talk::after{left:calc(50% - 7px + var(--tail,0px));top:100%;width:14px;height:11px;background:#1b2230;clip-path:polygon(0 0,100% 0,30% 100%)}
 .talk::before{content:"";position:absolute;z-index:1;left:calc(50% - 4px + var(--tail,0px));top:calc(100% - 1px);width:8px;height:7px;background:#fff;clip-path:polygon(0 0,100% 0,30% 100%)}
 @keyframes pop{from{transform:translateX(-50%) scale(.4)}}
+#credits{color:#fff;max-width:1300px;margin:auto;padding:0 max(3vw,16px) 32px;font-size:14px}#credits a{color:#fff}#credits summary{cursor:pointer;padding:6px 0}#credits li{margin:0 0 10px;overflow-wrap:anywhere}
 #back{display:none}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 16px}input[type=file]{padding:8px}
 @media(min-width:861px) and (min-height:700px){#lab{position:sticky;top:12px}}
 @media(max-width:1080px){.ask{grid-template-columns:minmax(0,1fr)}}
@@ -87,6 +88,7 @@ header button{border-color:#fff}header button.go{background:#fff;color:#13242e;b
 <div class="row"><button class="go" id="send" data-a="send">Send to Meera</button><button id="stopm" data-a="stopm" hidden>Stop</button><button class="bare" id="fill" data-a="fill">Use made-up sample data</button></div>
 <div id="reply" class="note" role="status" hidden></div></section>
 <div id="main"><p class="soft">Opening your jobs…</p></div></div></main>
+<footer id="credits"></footer>
 <div id="toast" role="status" hidden></div>
 <script>
 // If a file fails to load or run, say so and offer a way out instead of leaving the page blank.
@@ -94,6 +96,7 @@ window.showFault = () => { const n = document.getElementById("notice"); n.innerH
 addEventListener("error", e => { if (e.target?.tagName === "SCRIPT") showFault(); }, true);
 </script>
 <script src="logic.js"></script>
+<script src="credits.js"></script>
 <script src="lab.js"></script>
 <script src="app.js"></script>
 </body></html>
