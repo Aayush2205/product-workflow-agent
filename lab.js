@@ -1,6 +1,8 @@
 // The lab: one room in pixel art, a bench and a character for each agent. Drawing and movement only, no Claude calls.
-const HEROES = { manager: { hero: "Meera" }, analysis: { hero: "Theo" }, prd: { hero: "Zoya" }, tests: { hero: "Marcus" } };
+const HEROES = { manager: { hero: "Devika" }, analysis: { hero: "Rufus" }, prd: { hero: "Noor" }, tests: { hero: "Kofi" } };
 const LOOKS = { manager: "Dark bun and wine coat", analysis: "Ginger curls and round glasses", prd: "Messy waves and orange scarf", tests: "Twists, beard and lab coat", other: "Blue-black bob and lab coat", parted: "Swept hair and green coat", braid: "Side braid and teal coat", silver: "Silver hair and long coat" };
+// The colour of the role on each nameplate.
+const ROLE = { manager: "#8a2b3a", analysis: "#12666f", prd: "#34408c", tests: "#8a4310", other: "#4a5a2b" };
 // Agents you add start with one of the four spare looks.
 const SPARE = ["other", "parted", "braid", "silver"];
 const lookFor = f => Object.hasOwn(LOOKS, f.look) ? f.look : HEROES[f.id] ? f.id : SPARE[sum(f.id) % SPARE.length];
@@ -80,12 +82,12 @@ function drawRoom(n) {
   r(257, 32, 13, 32, "#2b3431"); r(259, 35, 9, 7, "#87908e"); r(261, 47, 5, 6, "#fbfbf6"); r(266, 34, 2, 2, "#ef5b4c");
   for (const [x, col] of [[273, "#b5452f"], [280, "#4e7a5a"]]) { r(x, 30, 6, 38, INK); r(x + 1, 32, 4, 35, col); r(x + 2, 28, 2, 3, "#d9d2c0"); }
   // manager's raised steel platform with a striped edge
-  r(100, TOP - 16, 88, 38, "#5e6a68"); r(100, TOP - 16, 88, 2, "#8d9998"); for (let x = 102; x < 188; x += 6) r(x, TOP - 12, 3, 1, "#707d7a"); r(100, TOP + 18, 88, 5, "#e0a92e"); for (let x = 102; x < 186; x += 8) r(x, TOP + 18, 4, 5, INK);
+  r(100, TOP - 16, 88, 42, "#5e6a68"); r(100, TOP - 16, 88, 2, "#8d9998"); for (let x = 102; x < 188; x += 6) r(x, TOP - 12, 3, 1, "#707d7a"); r(100, TOP + 22, 88, 5, "#e0a92e"); for (let x = 102; x < 186; x += 8) r(x, TOP + 22, 4, 5, INK);
   // drums and crates on the left, a battered sofa on the right
   for (const [x, y, col] of [[10, 98, "#b5652f"], [27, 98, "#47706c"], [18, 110, "#b5652f"]]) { r(x, y, 16, 21, INK); r(x + 1, y + 1, 14, 19, col); r(x + 1, y + 1, 14, 3, "#d9d2c0"); r(x + 1, y + 9, 14, 1, INK); r(x + 5, y + 12, 6, 5, "#e8dfc8"); }
   r(48, 112, 22, 18, INK); r(49, 113, 20, 16, "#a5794c"); r(49, 120, 20, 1, "#7b5733"); r(58, 113, 2, 16, "#7b5733");
   r(214, 100, 54, 24, INK); r(215, 101, 52, 10, "#6f4a36"); r(215, 111, 52, 11, "#8c5f45"); r(240, 111, 1, 11, "#54362a"); r(215, 104, 5, 18, "#54362a"); r(262, 104, 5, 18, "#54362a"); r(248, 113, 7, 1, "#c9a27a");
-  for (let i = 0; i < n; i++) { const s = spot(i); r(s.x - 34, s.y + 16, 68, 3, i ? "#857d6e" : "#e0a92e"); }
+  for (let i = 0; i < n; i++) { const s = spot(i); r(s.x - 34, s.y + 20, 68, 3, i ? "#857d6e" : "#e0a92e"); }
   plant(r, 278, H - 6);
   return c;
 }
@@ -97,7 +99,7 @@ function flask(r, x, y, col, t, on) {
 }
 function bench(g, f, i, busy, t, folder) {
   const s = spot(i), x = s.x - 32, y = s.y - 6, on = busy, r = (a, b, w, h, col) => { g.fillStyle = col; g.fillRect(x + a, y + b, w, h); };
-  r(-1, -1, 66, 24, INK); r(0, 0, 64, 4, "#e3e6e0"); r(0, 4, 64, 2, "#98a3a0"); r(0, 6, 64, 16, "#56635f"); r(0, 20, 64, 2, "#3b4644");
+  r(-1, -1, 66, 28, INK); r(0, 0, 64, 4, "#e3e6e0"); r(0, 4, 64, 2, "#98a3a0"); r(0, 6, 64, 20, "#56635f"); r(0, 24, 64, 2, "#3b4644");
   const screen = (a, w, h) => { r(a - 1, 1 - h, w + 2, h + 1, INK); r(a, 2 - h, w, h - 2, on ? "#123c46" : "#26343f"); r(a + (w >> 1) - 2, 2, 4, 1, INK); };
   const kind = HEROES[f.id] ? f.id : "other", glow = on ? "#7ff0df" : "#4f8088";
   if (kind === "manager") { screen(44, 17, 14); [[46, 5], [52, 9], [57, 4]].forEach(([a, b], k) => r(a, -b, 2, 2, on && (t >> 2) % 3 === k ? "#f7d774" : glow)); r(3, 0, 11, 3, "#d8cba9"); r(3, -2, 11, 2, "#fff"); r(4, -4, 10, 2, "#e0a92e"); r(16, -2, 4, 4, "#ef5b4c"); }
@@ -161,7 +163,7 @@ const lanes = n => [LANE0, TOP + 52, ...Array.from({ length: rowsFor(n) }, (_, r
 function buildLab(el, list) {
   const n = list.length, H = roomHeight(n);
   el.innerHTML = `<canvas width="${W * SHARP}" height="${H * SHARP}" aria-hidden="true"></canvas>${list.map((f, i) => { const s = spot(i), role = f.hero === f.name ? "" : f.name;
-    return `<button class="desk" data-a="desk" data-f="${esc(f.id)}" style="left:${(s.x - 42) / W * 100}%;top:${(s.y - 34) / H * 100}%;width:${84 / W * 100}%;height:${52 / H * 100}%"><span class="tag"><b>${esc(f.hero)}</b>${role ? `<span>${esc(role)}</span>` : ""}</span><em class="sr"></em></button>`; }).join("")}
+    return `<button class="desk" data-a="desk" data-f="${esc(f.id)}" style="left:${(s.x - 42) / W * 100}%;top:${(s.y - 34) / H * 100}%;width:${84 / W * 100}%;height:${57 / H * 100}%;--role:${ROLE[f.id] || ROLE.other}"><span class="tag"><b>${esc(f.hero)}</b>${role ? `<span>${esc(role)}</span>` : ""}</span><em class="sr"></em></button>`; }).join("")}
     <canvas class="front" width="${W * SHARP}" height="${H * SHARP}" aria-hidden="true"></canvas>${list.map((f, i) => { const s = spot(i); return `<span class="say" style="left:${s.x / W * 100}%;bottom:${(H - s.y + 39) / H * 100}%" hidden></span>`; }).join("")}${list.map(() => '<span class="say talk" aria-hidden="true" hidden></span>').join("")}`;
   const [canvas, front] = el.querySelectorAll("canvas"), old = lab;
   lab = { el, canvas, list, n, H, g: canvas.getContext("2d"), g2: front.getContext("2d"), room: drawRoom(n), t: 0, talks: el.querySelectorAll(".talk"), quiet: 40, job: old?.job, target: old?.target, folder: old?.folder ?? null, party: 0,

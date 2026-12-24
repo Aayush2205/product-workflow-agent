@@ -10,10 +10,10 @@ You describe what you need, such as "find where new investors drop off, write a 
 
 | Character | Job |
 |---|---|
-| **Meera**, Manager | Splits your request into jobs and gives each step to the right person |
-| **Theo**, Analysis | Finds the main problem in your numbers and suggests likely causes |
-| **Zoya**, PRD | Turns the approved analysis into a product requirements document |
-| **Marcus**, Test cases | Writes test cases from the approved PRD |
+| **Devika**, Manager | Splits your request into jobs and gives each step to the right person |
+| **Rufus**, Analysis | Finds the main problem in your numbers and suggests likely causes |
+| **Noor**, PRD | Turns the approved analysis into a product requirements document |
+| **Kofi**, Test cases | Writes test cases from the approved PRD |
 
 You can rename the crew, use your own pictures, change their instructions or add new agents from **Edit the team**.
 
@@ -21,13 +21,13 @@ You can rename the crew, use your own pictures, change their instructions or add
 
 ```mermaid
 flowchart LR
-  You([Your request]) --> Meera[Meera plans the job]
-  Meera --> Theo[Theo: analysis]
-  Theo --> A{You approve}
-  A --> Zoya[Zoya: PRD]
-  Zoya --> B{You approve}
-  B --> Marcus[Marcus: test cases]
-  Marcus --> C{You approve}
+  You([Your request]) --> Devika[Devika plans the job]
+  Devika --> Rufus[Rufus: analysis]
+  Rufus --> A{You approve}
+  A --> Noor[Noor: PRD]
+  Noor --> B{You approve}
+  B --> Kofi[Kofi: test cases]
+  Kofi --> C{You approve}
   C --> Done([Job complete])
 ```
 

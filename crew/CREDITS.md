@@ -8,10 +8,10 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 | Sheet | Character |
 |---|---|
-| `manager.png` | Meera: Dark bun and wine coat |
-| `analysis.png` | Theo: Ginger curls and round glasses |
-| `prd.png` | Zoya: Messy waves and orange scarf |
-| `tests.png` | Marcus: Twists, beard and lab coat |
+| `manager.png` | Devika: Dark bun and wine coat |
+| `analysis.png` | Rufus: Ginger curls and round glasses |
+| `prd.png` | Noor: Messy waves and orange scarf |
+| `tests.png` | Kofi: Twists, beard and lab coat |
 | `other.png` | Blue-black bob and lab coat |
 | `parted.png` | Swept hair and green coat |
 | `braid.png` | Side braid and teal coat |
@@ -21,7 +21,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Body Color
 
-- **Used for:** Meera, Theo, Zoya, Marcus, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat
+- **Used for:** Devika, Rufus, Noor, Kofi, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat
 - **Artists:** Benjamin K. Smith (BenCreating), bluecarrot16, TheraHedwig, Evert, MuffinElZangano, Durrani, Pierre Vigier (pvigier), ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike), JaidynReiman, Eliza Wyatt (ElizaWy)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <https://opengameart.org/content/lpc-ladies>, <https://opengameart.org/content/lpc-7-womens-shirts>, <https://opengameart.org/content/lpc-jump-expanded>, <https://opengameart.org/content/lpc-be-seated>, <https://opengameart.org/content/lpc-revised-character-basics>, <https://gitlab.com/vagabondgame/lpc-characters>, <https://opengameart.org/content/lpc-male-jumping-animation-by-durrani>, <https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle>, <https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads>, <https://opengameart.org/content/lpc-character-bases>
@@ -30,7 +30,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Human Female
 
-- **Used for:** Meera, Zoya, Blue-black bob and lab coat, Side braid and teal coat
+- **Used for:** Devika, Noor, Blue-black bob and lab coat, Side braid and teal coat
 - **Artists:** bluecarrot16, Benjamin K. Smith (BenCreating), Stephen Challener (Redshrike)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/>, <https://opengameart.org/content/lpc-character-bases>
@@ -39,7 +39,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Bangs bun
 
-- **Used for:** Meera
+- **Used for:** Devika
 - **Artists:** ElizaWy, bluecarrot16
 - **Original licences:** [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - **Sources:** <https://opengameart.org/content/lpc-hair>, <https://github.com/ElizaWy/LPC/blob/main/Characters/Hair>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>
@@ -48,7 +48,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Longsleeve 2 VNeck
 
-- **Used for:** Meera, Zoya, Marcus, Blue-black bob and lab coat
+- **Used for:** Devika, Noor, Kofi, Blue-black bob and lab coat
 - **Artists:** ElizaWy, JaidynReiman, Stephen Challener (Redshrike), Johannes Sjölund (wulax)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt)
 - **Sources:** <http://opengameart.org/content/lpc-revised-character-basics>, <https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>, <https://opengameart.org/content/lpc-expanded-simple-shirts>
@@ -57,7 +57,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Frock coat
 
-- **Used for:** Meera, Theo, Marcus, Blue-black bob and lab coat, Silver hair and long coat
+- **Used for:** Devika, Rufus, Kofi, Blue-black bob and lab coat, Silver hair and long coat
 - **Artists:** bluecarrot16
 - **Original licences:** [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - **Sources:** <https://opengameart.org/content/lpc-pirates>
@@ -65,7 +65,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Formal Pants
 
-- **Used for:** Meera
+- **Used for:** Devika
 - **Artists:** bluecarrot16, JaidynReiman, ElizaWy, Johannes Sjölund (wulax), Stephen Challener (Redshrike)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <https://opengameart.org/content/lpc-2-characters>, <https://opengameart.org/content/lpc-gentleman>, <https://opengameart.org/content/lpc-expanded-pants>
@@ -74,7 +74,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Basic Shoes
 
-- **Used for:** Meera, Theo, Blue-black bob and lab coat, Swept hair and green coat, Silver hair and long coat
+- **Used for:** Devika, Rufus, Blue-black bob and lab coat, Swept hair and green coat, Silver hair and long coat
 - **Artists:** JaidynReiman, bluecarrot16, Johannes Sjölund (wulax), Joe White
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <http://opengameart.org/content/lpc-clothing-updates>, <https://opengameart.org/content/lpc-expanded-socks-shoes>
@@ -83,7 +83,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Human Male
 
-- **Used for:** Theo, Marcus, Swept hair and green coat, Silver hair and long coat
+- **Used for:** Rufus, Kofi, Swept hair and green coat, Silver hair and long coat
 - **Artists:** bluecarrot16, Benjamin K. Smith (BenCreating), Stephen Challener (Redshrike)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-character-bases>
@@ -92,7 +92,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Curly short 2
 
-- **Used for:** Theo
+- **Used for:** Rufus
 - **Artists:** ElizaWy
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt)
 - **Sources:** <https://github.com/ElizaWy/LPC/tree/main/Characters/Hair>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>
@@ -100,7 +100,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Round Glasses
 
-- **Used for:** Theo
+- **Used for:** Rufus
 - **Artists:** bluecarrot16, Thane Brimhall (pennomi), laetissima
 - **Original licences:** [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/clothing-facial-features-and-ui-elements>, <https://opengameart.org/content/lpc-gentleman>
@@ -108,7 +108,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Longsleeve 2 Buttoned
 
-- **Used for:** Theo, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat
+- **Used for:** Rufus, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat
 - **Artists:** ElizaWy, JaidynReiman, Stephen Challener (Redshrike), Johannes Sjölund (wulax)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt)
 - **Sources:** <http://opengameart.org/content/lpc-revised-character-basics>, <https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>, <https://opengameart.org/content/lpc-expanded-simple-shirts>
@@ -117,7 +117,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Pants
 
-- **Used for:** Theo, Zoya, Marcus, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat
+- **Used for:** Rufus, Noor, Kofi, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat
 - **Artists:** bluecarrot16, JaidynReiman, ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike), Joe White
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <https://opengameart.org/content/lpc-expanded-pants>, <http://opengameart.org/content/lpc-clothing-updates>
@@ -126,7 +126,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Long messy
 
-- **Used for:** Zoya
+- **Used for:** Noor
 - **Artists:** Mandi Paugh, bluecarrot16
 - **Original licences:** [GPL 2.0](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html), [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - **Sources:** <https://opengameart.org/content/puck-overland>, <https://opengameart.org/content/lpc-hair>
@@ -135,7 +135,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Collared coat
 
-- **Used for:** Zoya, Swept hair and green coat, Side braid and teal coat
+- **Used for:** Noor, Swept hair and green coat, Side braid and teal coat
 - **Artists:** bluecarrot16
 - **Original licences:** [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/lpc-gentleman>, <https://opengameart.org/content/lpc-pirates>
@@ -143,7 +143,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Scarf
 
-- **Used for:** Zoya
+- **Used for:** Noor
 - **Artists:** Nila122, JaidynReiman, Johannes Sjölund (wulax), Stephen Challener (Redshrike)
 - **Original licences:** OGA-SA 3.0, [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 2.0](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/more-lpc-clothes-and-hair>
@@ -152,7 +152,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Basic Boots
 
-- **Used for:** Zoya, Marcus, Side braid and teal coat
+- **Used for:** Noor, Kofi, Side braid and teal coat
 - **Artists:** JaidynReiman, bluecarrot16, Nila122
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 2.0](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/lpc-clothes-and-hair>, <https://opengameart.org/content/lpc-expanded-socks-shoes>
@@ -161,7 +161,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Twists fade
 
-- **Used for:** Marcus
+- **Used for:** Kofi
 - **Artists:** bluecarrot16
 - **Original licences:** [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - **Sources:** <https://opengameart.org/content/lpc-hair>
@@ -169,7 +169,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Medium Beard
 
-- **Used for:** Marcus
+- **Used for:** Kofi
 - **Artists:** ElizaWy
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt)
 - **Sources:** <https://github.com/ElizaWy/LPC/tree/main/Characters/Hair>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>

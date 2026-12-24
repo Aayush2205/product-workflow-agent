@@ -11,7 +11,7 @@
 [hidden]{display:none!important}
 html{background:var(--room)}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3,h4{line-height:1.15;margin:0;font-weight:800}
-h1,h2,h3{font-family:"Pixelify Sans",Overpass,sans-serif;font-weight:700}
+h1,h2,h3{font-variant-ligatures:none;font-family:"Pixelify Sans",Overpass,sans-serif;font-weight:700}
 h1{font-size:clamp(28px,4vw,40px)}h2{font-size:26px;overflow-wrap:anywhere}h3{font-size:21px}h4{font-size:16px}
 p{margin:6px 0}
 .soft{color:var(--soft)}small,.small{font-size:14px}
@@ -51,15 +51,18 @@ header button{border-color:#fff}header button.go{background:#fff;color:#13242e;b
 #stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;max-width:1300px;margin:auto;padding:0 max(3vw,16px) 40px}
 #panel{background:var(--land);border-radius:0;padding:22px clamp(16px,2.4vw,30px);box-shadow:0 0 0 4px #1b2230;scroll-margin-top:12px}
 #panel h2{margin-bottom:2px}
-#lab{position:relative;box-shadow:0 0 0 4px #1b2230;scroll-margin-top:12px}
+#lab{position:relative;container-type:inline-size;box-shadow:0 0 0 4px #1b2230;scroll-margin-top:12px}
 #lab canvas{display:block;width:100%;image-rendering:var(--px,pixelated)}
 .desk{position:absolute;min-height:0;padding:0;border:0;color:#fff;font-weight:400}
 .desk.sel::before,.desk:hover::before{content:"";position:absolute;inset:0;border:4px solid #ffd45e;clip-path:polygon(0 0,18% 0,18% 100%,0 100%,0 0,82% 0,100% 0,100% 100%,82% 100%,82% 0)}
 .desk:hover:not(.sel)::before{border-color:#fff}
 .desk:focus-visible{outline:4px solid #fff;outline-offset:-2px}
-.tag{position:absolute;left:12%;right:12%;top:67%;height:28%;display:flex;align-items:center;justify-content:center;gap:0 6px;font-size:13px;line-height:1;white-space:nowrap;overflow:hidden}
-.tag b{font-size:14px}.tag::before{content:"";flex:none;width:8px;height:8px;background:#9aa5a2}
-.review .tag::before{background:#ffd45e}.running .tag::before{background:#7ff0df}.approved .tag::before{background:#8fd17f}
+/* nameplates: the name on cream, the role on its own colour, and a light that shows what the agent is doing */
+.tag{position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);display:grid;width:max-content;max-width:74%;background:#fff6df;box-shadow:0 0 0 2px #1b2230,0 4px 0 2px rgba(27,34,48,.45);line-height:1;text-align:center;white-space:nowrap}
+.tag b{font:700 clamp(12px,2.6cqw,20px)/1 "Pixelify Sans",Overpass,sans-serif;font-variant-ligatures:none;color:#1b2230;padding:.22em .75em .2em;overflow:hidden;text-overflow:ellipsis}
+.tag span{background:var(--role);color:#fff;font-size:clamp(10px,1.65cqw,13px);font-weight:600;padding:.28em .9em .2em;overflow:hidden;text-overflow:ellipsis}
+.tag::after{content:"";position:absolute;right:-5px;top:-5px;width:8px;height:8px;background:#9aa5a2;box-shadow:0 0 0 2px #1b2230}
+.review .tag::after{background:#ffd45e}.running .tag::after{background:#7ff0df}.approved .tag::after{background:#8fd17f}
 .front{position:absolute;inset:0;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .say{position:absolute;transform:translateX(-50%);width:max-content;max-width:30%;background:#fff;color:#1b2230;padding:3px 8px;font-size:13px;line-height:1.25;font-weight:600;box-shadow:0 0 0 3px #1b2230;overflow-wrap:anywhere;pointer-events:none}
@@ -73,7 +76,7 @@ header button{border-color:#fff}header button.go{background:#fff;color:#13242e;b
 @media(min-width:861px) and (min-height:700px){#lab{position:sticky;top:12px}}
 @media(max-width:1080px){.ask{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){#stage{grid-template-columns:minmax(0,1fr);gap:20px}#back{display:inline-block}}
-@media(max-width:560px){.tag span{display:none}.tag{left:8%;right:8%}.tag b{font-size:13px;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:560px){.tag span{display:none}.tag b{padding:.2em .5em}.tag::after{width:6px;height:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <header class="top"><h1>Product workflow agent</h1><nav class="row" style="margin:0"><button id="v-jobs" data-a="view" data-v="jobs">Work</button><button id="v-agents" data-a="view" data-v="agents">Edit the team</button></nav></header>
@@ -85,7 +88,7 @@ header button{border-color:#fff}header button.go{background:#fff;color:#13242e;b
 <textarea id="req" rows="5" placeholder="For example: find where new investors drop off, write a PRD for the fix, then write its test cases. You can ask for several jobs at once, or ask what needs your attention."></textarea></div>
 <div><label for="num">Numbers to work from (optional)</label>
 <textarea id="num" rows="5" placeholder="One step per line: step name, users"></textarea></div></div>
-<div class="row"><button class="go" id="send" data-a="send">Send to Meera</button><button id="stopm" data-a="stopm" hidden>Stop</button><button class="bare" id="fill" data-a="fill">Use made-up sample data</button></div>
+<div class="row"><button class="go" id="send" data-a="send">Send to Devika</button><button id="stopm" data-a="stopm" hidden>Stop</button><button class="bare" id="fill" data-a="fill">Use made-up sample data</button></div>
 <div id="reply" class="note" role="status" hidden></div></section>
 <div id="main"><p class="soft">Opening your jobs…</p></div></div></main>
 <footer id="credits"></footer>

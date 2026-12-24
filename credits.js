@@ -3,10 +3,10 @@ const CREDITS = [
  {
   "name": "Body Color",
   "for": [
-   "Meera",
-   "Theo",
-   "Zoya",
-   "Marcus",
+   "Devika",
+   "Rufus",
+   "Noor",
+   "Kofi",
    "Blue-black bob and lab coat",
    "Swept hair and green coat",
    "Side braid and teal coat",
@@ -54,8 +54,8 @@ const CREDITS = [
  {
   "name": "Human Female",
   "for": [
-   "Meera",
-   "Zoya",
+   "Devika",
+   "Noor",
    "Blue-black bob and lab coat",
    "Side braid and teal coat"
   ],
@@ -80,7 +80,7 @@ const CREDITS = [
  {
   "name": "Bangs bun",
   "for": [
-   "Meera"
+   "Devika"
   ],
   "authors": [
    "ElizaWy",
@@ -101,9 +101,9 @@ const CREDITS = [
  {
   "name": "Longsleeve 2 VNeck",
   "for": [
-   "Meera",
-   "Zoya",
-   "Marcus",
+   "Devika",
+   "Noor",
+   "Kofi",
    "Blue-black bob and lab coat"
   ],
   "authors": [
@@ -128,9 +128,9 @@ const CREDITS = [
  {
   "name": "Frock coat",
   "for": [
-   "Meera",
-   "Theo",
-   "Marcus",
+   "Devika",
+   "Rufus",
+   "Kofi",
    "Blue-black bob and lab coat",
    "Silver hair and long coat"
   ],
@@ -148,7 +148,7 @@ const CREDITS = [
  {
   "name": "Formal Pants",
   "for": [
-   "Meera"
+   "Devika"
   ],
   "authors": [
    "bluecarrot16",
@@ -176,8 +176,8 @@ const CREDITS = [
  {
   "name": "Basic Shoes",
   "for": [
-   "Meera",
-   "Theo",
+   "Devika",
+   "Rufus",
    "Blue-black bob and lab coat",
    "Swept hair and green coat",
    "Silver hair and long coat"
@@ -206,8 +206,8 @@ const CREDITS = [
  {
   "name": "Human Male",
   "for": [
-   "Theo",
-   "Marcus",
+   "Rufus",
+   "Kofi",
    "Swept hair and green coat",
    "Silver hair and long coat"
   ],
@@ -232,7 +232,7 @@ const CREDITS = [
  {
   "name": "Curly short 2",
   "for": [
-   "Theo"
+   "Rufus"
   ],
   "authors": [
    "ElizaWy"
@@ -249,7 +249,7 @@ const CREDITS = [
  {
   "name": "Round Glasses",
   "for": [
-   "Theo"
+   "Rufus"
   ],
   "authors": [
    "bluecarrot16",
@@ -269,7 +269,7 @@ const CREDITS = [
  {
   "name": "Longsleeve 2 Buttoned",
   "for": [
-   "Theo",
+   "Rufus",
    "Swept hair and green coat",
    "Side braid and teal coat",
    "Silver hair and long coat"
@@ -296,9 +296,9 @@ const CREDITS = [
  {
   "name": "Pants",
   "for": [
-   "Theo",
-   "Zoya",
-   "Marcus",
+   "Rufus",
+   "Noor",
+   "Kofi",
    "Blue-black bob and lab coat",
    "Swept hair and green coat",
    "Side braid and teal coat",
@@ -332,7 +332,7 @@ const CREDITS = [
  {
   "name": "Long messy",
   "for": [
-   "Zoya"
+   "Noor"
   ],
   "authors": [
    "Mandi Paugh",
@@ -354,7 +354,7 @@ const CREDITS = [
  {
   "name": "Collared coat",
   "for": [
-   "Zoya",
+   "Noor",
    "Swept hair and green coat",
    "Side braid and teal coat"
   ],
@@ -374,7 +374,7 @@ const CREDITS = [
  {
   "name": "Scarf",
   "for": [
-   "Zoya"
+   "Noor"
   ],
   "authors": [
    "Nila122",
@@ -398,8 +398,8 @@ const CREDITS = [
  {
   "name": "Basic Boots",
   "for": [
-   "Zoya",
-   "Marcus",
+   "Noor",
+   "Kofi",
    "Side braid and teal coat"
   ],
   "authors": [
@@ -425,7 +425,7 @@ const CREDITS = [
  {
   "name": "Twists fade",
   "for": [
-   "Marcus"
+   "Kofi"
   ],
   "authors": [
    "bluecarrot16"
@@ -441,7 +441,7 @@ const CREDITS = [
  {
   "name": "Medium Beard",
   "for": [
-   "Marcus"
+   "Kofi"
   ],
   "authors": [
    "ElizaWy"
