@@ -10,7 +10,8 @@ const CREDITS = [
    "Blue-black bob and lab coat",
    "Swept hair and green coat",
    "Side braid and teal coat",
-   "Silver hair and long coat"
+   "Silver hair and long coat",
+   "Messy brown hair and sunset jacket"
   ],
   "authors": [
    "Benjamin K. Smith (BenCreating)",
@@ -180,7 +181,8 @@ const CREDITS = [
    "Rufus",
    "Blue-black bob and lab coat",
    "Swept hair and green coat",
-   "Silver hair and long coat"
+   "Silver hair and long coat",
+   "Messy brown hair and sunset jacket"
   ],
   "authors": [
    "JaidynReiman",
@@ -209,7 +211,8 @@ const CREDITS = [
    "Rufus",
    "Kofi",
    "Swept hair and green coat",
-   "Silver hair and long coat"
+   "Silver hair and long coat",
+   "Messy brown hair and sunset jacket"
   ],
   "authors": [
    "bluecarrot16",
@@ -302,7 +305,8 @@ const CREDITS = [
    "Blue-black bob and lab coat",
    "Swept hair and green coat",
    "Side braid and teal coat",
-   "Silver hair and long coat"
+   "Silver hair and long coat",
+   "Messy brown hair and sunset jacket"
   ],
   "authors": [
    "bluecarrot16",
@@ -537,6 +541,72 @@ const CREDITS = [
   ],
   "notes": [
    "down 4 and 5 added by JaidynReiman; recolors by Joe White; original by Manuel Riecke (MrBeast)"
+  ]
+ },
+ {
+  "name": "Bedhead",
+  "for": [
+   "Messy brown hair and sunset jacket"
+  ],
+  "authors": [
+   "JaidynReiman",
+   "Manuel Riecke (MrBeast)"
+  ],
+  "licenses": [
+   "CC-BY-SA 3.0",
+   "GPL 3.0"
+  ],
+  "urls": [
+   "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+   "https://opengameart.org/content/lpc-expanded-hair"
+  ],
+  "notes": []
+ },
+ {
+  "name": "5 O'clock Shadow",
+  "for": [
+   "Messy brown hair and sunset jacket"
+  ],
+  "authors": [
+   "JaidynReiman",
+   "Thane Brimhall (pennomi)",
+   "laetissima"
+  ],
+  "licenses": [
+   "CC-BY-SA 3.0",
+   "GPL 3.0"
+  ],
+  "urls": [
+   "https://opengameart.org/content/lpc-base-character-expressions"
+  ],
+  "notes": [
+   "Original by Pennomi, repositioning by JaidynReiman."
+  ]
+ },
+ {
+  "name": "Longsleeve",
+  "for": [
+   "Messy brown hair and sunset jacket"
+  ],
+  "authors": [
+   "JaidynReiman",
+   "Johannes Sjölund (wulax)"
+  ],
+  "licenses": [
+   "OGA-BY 3.0",
+   "CC-BY-SA 3.0",
+   "GPL 3.0"
+  ],
+  "urls": [
+   "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+   "http://opengameart.org/content/lpc-clothing-updates",
+   "https://opengameart.org/content/lpc-revised-character-basics",
+   "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+   "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+   "https://opengameart.org/content/lpc-expanded-simple-shirts"
+  ],
+  "notes": [
+   "original by wulax; tweaks and further recolors by bluecarrot16; cleanup and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman"
   ]
  }
 ];

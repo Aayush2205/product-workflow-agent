@@ -1,6 +1,6 @@
 // The lab: one room in pixel art, a bench and a character for each agent. Drawing and movement only, no Claude calls.
 const HEROES = { manager: { hero: "Devika" }, analysis: { hero: "Rufus" }, prd: { hero: "Noor" }, tests: { hero: "Kofi" } };
-const LOOKS = { manager: "Dark bun and wine coat", analysis: "Ginger curls and round glasses", prd: "Messy waves and orange scarf", tests: "Twists, beard and lab coat", other: "Blue-black bob and lab coat", parted: "Swept hair and green coat", braid: "Side braid and teal coat", silver: "Silver hair and long coat" };
+const LOOKS = { manager: "Dark bun and wine coat", analysis: "Ginger curls and round glasses", prd: "Messy waves and orange scarf", tests: "Twists, beard and lab coat", other: "Blue-black bob and lab coat", parted: "Swept hair and green coat", braid: "Side braid and teal coat", silver: "Silver hair and long coat", sunset: "Messy brown hair and sunset jacket" };
 // The colour of the role on each nameplate.
 const ROLE = { manager: "#8a2b3a", analysis: "#12666f", prd: "#34408c", tests: "#8a4310", other: "#4a5a2b" };
 // Agents you add start with one of the four spare looks.

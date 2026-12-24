@@ -4,7 +4,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 **Licence:** the finished character sheets (`crew/*.png`) are shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). If you reuse them, keep these credits, say what you changed and share your version under the same licence. This covers only the pictures in this folder, not the code or the rest of the lab.
 
-**What was changed:** the parts were layered into eight characters and recoloured, the white coats were made a cooler white, a blink frame was added, and only the poses this app uses were kept.
+**What was changed:** the parts were layered into nine characters and recoloured, the white coats were made a cooler white, one shirt was turned into a two-tone jacket with a zip, its stubble was softened and it was given a smile, one shirt was turned into a two-tone jacket with a zip, its stubble was softened, a blink frame was added, and only the poses this app uses were kept.
 
 | Sheet | Character |
 |---|---|
@@ -16,12 +16,13 @@ The characters in this folder are built from open-licensed pixel art made for th
 | `parted.png` | Swept hair and green coat |
 | `braid.png` | Side braid and teal coat |
 | `silver.png` | Silver hair and long coat |
+| `sunset.png` | Messy brown hair and sunset jacket |
 
 ## Parts and artists
 
 ### Body Color
 
-- **Used for:** Devika, Rufus, Noor, Kofi, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat
+- **Used for:** Devika, Rufus, Noor, Kofi, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat, Messy brown hair and sunset jacket
 - **Artists:** Benjamin K. Smith (BenCreating), bluecarrot16, TheraHedwig, Evert, MuffinElZangano, Durrani, Pierre Vigier (pvigier), ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike), JaidynReiman, Eliza Wyatt (ElizaWy)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <https://opengameart.org/content/lpc-ladies>, <https://opengameart.org/content/lpc-7-womens-shirts>, <https://opengameart.org/content/lpc-jump-expanded>, <https://opengameart.org/content/lpc-be-seated>, <https://opengameart.org/content/lpc-revised-character-basics>, <https://gitlab.com/vagabondgame/lpc-characters>, <https://opengameart.org/content/lpc-male-jumping-animation-by-durrani>, <https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle>, <https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads>, <https://opengameart.org/content/lpc-character-bases>
@@ -74,7 +75,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Basic Shoes
 
-- **Used for:** Devika, Rufus, Blue-black bob and lab coat, Swept hair and green coat, Silver hair and long coat
+- **Used for:** Devika, Rufus, Blue-black bob and lab coat, Swept hair and green coat, Silver hair and long coat, Messy brown hair and sunset jacket
 - **Artists:** JaidynReiman, bluecarrot16, Johannes Sjölund (wulax), Joe White
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <http://opengameart.org/content/lpc-clothing-updates>, <https://opengameart.org/content/lpc-expanded-socks-shoes>
@@ -83,7 +84,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Human Male
 
-- **Used for:** Rufus, Kofi, Swept hair and green coat, Silver hair and long coat
+- **Used for:** Rufus, Kofi, Swept hair and green coat, Silver hair and long coat, Messy brown hair and sunset jacket
 - **Artists:** bluecarrot16, Benjamin K. Smith (BenCreating), Stephen Challener (Redshrike)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-character-bases>
@@ -117,7 +118,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Pants
 
-- **Used for:** Rufus, Noor, Kofi, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat
+- **Used for:** Rufus, Noor, Kofi, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat, Messy brown hair and sunset jacket
 - **Artists:** bluecarrot16, JaidynReiman, ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike), Joe White
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <https://opengameart.org/content/lpc-expanded-pants>, <http://opengameart.org/content/lpc-clothing-updates>
@@ -208,3 +209,29 @@ The characters in this folder are built from open-licensed pixel art made for th
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://github.com/jrconway3/Universal-LPC-spritesheet/commit/46ddcf05a0e43e7aa6ffd47d350eef0eb529ac24>, <https://opengameart.org/content/lpc-expanded-hair>
 - **Notes:** down 4 and 5 added by JaidynReiman; recolors by Joe White; original by Manuel Riecke (MrBeast)
 - **Original files:** `spritesheets/hair/parted/adult/slash.png`, `spritesheets/hair/parted/adult/spellcast.png`, `spritesheets/hair/parted/adult/thrust.png`, `spritesheets/hair/parted/adult/walk.png`
+
+### Bedhead
+
+- **Used for:** Messy brown hair and sunset jacket
+- **Artists:** JaidynReiman, Manuel Riecke (MrBeast)
+- **Original licences:** [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
+- **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-expanded-hair>
+- **Original files:** `spritesheets/hair/bedhead/adult/slash.png`, `spritesheets/hair/bedhead/adult/spellcast.png`, `spritesheets/hair/bedhead/adult/thrust.png`, `spritesheets/hair/bedhead/adult/walk.png`
+
+### 5 O'clock Shadow
+
+- **Used for:** Messy brown hair and sunset jacket
+- **Artists:** JaidynReiman, Thane Brimhall (pennomi), laetissima
+- **Original licences:** [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
+- **Sources:** <https://opengameart.org/content/lpc-base-character-expressions>
+- **Notes:** Original by Pennomi, repositioning by JaidynReiman.
+- **Original files:** `spritesheets/beards/beard/5oclock_shadow/slash.png`, `spritesheets/beards/beard/5oclock_shadow/spellcast.png`, `spritesheets/beards/beard/5oclock_shadow/thrust.png`, `spritesheets/beards/beard/5oclock_shadow/walk.png`
+
+### Longsleeve
+
+- **Used for:** Messy brown hair and sunset jacket
+- **Artists:** JaidynReiman, Johannes Sjölund (wulax)
+- **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
+- **Sources:** <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <http://opengameart.org/content/lpc-clothing-updates>, <https://opengameart.org/content/lpc-revised-character-basics>, <https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>, <https://opengameart.org/content/lpc-expanded-simple-shirts>
+- **Notes:** original by wulax; tweaks and further recolors by bluecarrot16; cleanup and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman
+- **Original files:** `spritesheets/torso/clothes/longsleeve/longsleeve/male/slash.png`, `spritesheets/torso/clothes/longsleeve/longsleeve/male/spellcast.png`, `spritesheets/torso/clothes/longsleeve/longsleeve/male/thrust.png`, `spritesheets/torso/clothes/longsleeve/longsleeve/male/walk.png`

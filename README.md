@@ -73,7 +73,7 @@ To run the agents outside claude.ai, you would need to add a small server that h
 - **What they say:** edit `LINES` in `lab.js`.
 - **What the cat does:** `CAT` in `lab.js` sets how long each activity lasts and how often it happens.
 
-- **How the crew looks:** pick from eight looks in **Edit the team**. Each one is a sheet of poses in `crew/`.
+- **How the crew looks:** pick from nine looks in **Edit the team**. Each one is a sheet of poses in `crew/`.
 
 ## Art credits
 
