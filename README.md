@@ -39,7 +39,7 @@ flowchart LR
 
 The app calculates the drop-off figures itself, so Claude explains the numbers but doesn't work them out.
 
-When the crew has no work, they mix chemicals, drink coffee, nap and chat. The cat sleeps, plays and chases a mouse. This is only animation and doesn't use Claude.
+When the crew has no work, they mix chemicals, drink coffee, nap and chat. The cat sleeps, plays and chases a mouse. Anyone with a song list also plays at a DJ booth, where a sign shows who is playing and which song. There is no sound. This is only animation and doesn't use Claude.
 
 ## Running it
 
@@ -71,9 +71,10 @@ To run the agents outside claude.ai, you would need to add a small server that h
 - **How an agent thinks:** edit `BUILT_IN` in `logic.js`.
 - **What the crew does when idle:** add to `DOINGS` in `lab.js`.
 - **What they say:** edit `LINES` in `lab.js`.
+- **Who is a DJ:** open **DJ songs** under a character in **Edit the team** and add one song per line. The booth appears once someone has a song.
 - **What the cat does:** `CAT` in `lab.js` sets how long each activity lasts and how often it happens.
 
-- **How the crew looks:** pick from nine looks in **Edit the team**. Each one is a sheet of poses in `crew/`.
+- **How the crew looks:** pick from ten looks in **Edit the team**. Each one is a sheet of poses in `crew/`.
 
 ## Art credits
 

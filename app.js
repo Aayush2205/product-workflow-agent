@@ -10,7 +10,7 @@ const jobs = new Map(), saved = new Map(), cast = new Map(), running = new Map()
 const agents = () => [...BUILT_IN.map(a => ({ ...a, ...saved.get(a.id), builtIn: true })), ...[...saved.values()].filter(a => !BUILT_IN.some(b => b.id === a.id))];
 const sorted = () => [...jobs.values()].sort((a, b) => b.created - a.created);
 // The benches in order: the manager, every agent, then any deleted agent this job still uses.
-const desks = () => { const f = [{ id: "manager", name: "Manager" }, ...agents()]; for (const s of jobs.get(sel)?.steps || []) if (!f.some(x => x.id === s.agent)) f.push({ id: s.agent, name: s.name }); return f.map(x => { const c = cast.get(x.id) || {}; return { ...x, hero: c.name || HEROES[x.id]?.hero || x.name, look: c.look || "", pic: c.pic || "" }; }); };
+const desks = () => { const f = [{ id: "manager", name: "Manager" }, ...agents()]; for (const s of jobs.get(sel)?.steps || []) if (!f.some(x => x.id === s.agent)) f.push({ id: s.agent, name: s.name }); return f.map(x => { const c = cast.get(x.id) || {}; return { ...x, hero: c.name || HEROES[x.id]?.hero || x.name, look: c.look || "", pic: c.pic || "", songs: String(c.songs || "").split("\n").map(t => t.trim().slice(0, 80)).filter(Boolean).slice(0, 20) }; }); };
 const heroOf = id => desks().find(f => f.id === id)?.hero || "this agent";
 const boss = () => esc(heroOf("manager"));
 const nowAt = j => j?.steps.find(s => s.status === "todo" || s.status === "review")?.agent;
@@ -113,7 +113,7 @@ const lastWords = t => t.replace(/[#*|`_-]+/g, " ").replace(/\s+/g, " ").trim().
 // A drawing fault must never take the working part of the page down with it.
 function drawLab() { try { drawBenches(); } catch (e) { console.error(e); } }
 function drawBenches() {
-  const list = desks(), j = jobs.get(sel), sig = JSON.stringify(list.map(f => [f.id, f.name, f.hero, f.look, f.pic]));
+  const list = desks(), j = jobs.get(sel), sig = JSON.stringify(list.map(f => [f.id, f.name, f.hero, f.look, f.pic, f.songs]));
   if (sig !== built) { buildLab($("lab"), list); built = sig; }
   const waiting = sorted().filter(x => x.steps.some(s => s.status === "review")).length;
   const states = list.map(f => {
@@ -135,6 +135,7 @@ const castForm = id => { const f = desks().find(x => x.id === id), look = lookFo
   <div><label for="cn-${id}">Character name</label><input id="cn-${id}" data-cast="${id}" maxlength="24" value="${esc(val("cn-" + id, f.hero))}"></div>
   <div><label for="cl-${id}">Look</label><select id="cl-${id}" data-cast="${id}">${f.pic ? '<option value="pic" selected>My picture</option>' : ""}${Object.entries(LOOKS).map(([k, n]) => `<option value="${k}"${!f.pic && k === look ? " selected" : ""}>${n}</option>`).join("")}</select></div></div>
   ${assets ? `<label for="cp-${id}">Use my own picture</label><input type="file" id="cp-${id}" data-cast="${id}" accept="image/png,image/jpeg,image/webp,image/gif">` : ""}
+  <details id="ds-${id}"><summary>DJ songs</summary><label for="cs-${id}">Songs they play at the DJ booth between jobs, one per line. Only the title is shown, no sound. Leave this empty if they aren't a DJ.</label><textarea id="cs-${id}" data-cast="${id}" rows="5">${esc(val("cs-" + id, f.songs.join("\n")))}</textarea></details>
   ${cast.has(id) ? `<div class="row"><button class="bare" data-a="resetcast" data-id="${id}">Reset character</button></div>` : ""}`; };
 const agentForm = (a, isNew) => `<section><h3>${isNew ? "Add an agent" : esc(a.name)}</h3>
   ${isNew ? `<p>Give ${boss()} another specialist, such as release notes or a stakeholder update.</p><label for="an-new">Name</label><input id="an-new" maxlength="40" value="${esc(val("an-new"))}">` : ""}
@@ -235,7 +236,7 @@ const act = {
     for (const p of ["an-", "ad-", "ah-"]) { delete drafts[p + id]; } toast(isNew ? `${name} added. ${heroOf("manager")} can use it now.` : "Saved.");
   },
   resetagent: b => { const a = saved.get(b.dataset.id); if (!a) return; saved.delete(a.id); write(agentsAt, a.id, null); for (const p of ["ad-", "ah-"]) delete drafts[p + a.id]; toast(BUILT_IN.some(x => x.id === a.id) ? "Reset to original." : "Agent deleted.", () => { saved.set(a.id, a); write(agentsAt, a.id, a); }); },
-  resetcast: b => { const c = cast.get(b.dataset.id); if (!c) return; cast.delete(c.id); delete drafts["cn-" + c.id]; write(castAt, c.id, null); toast("Character reset.", () => setCast(c.id, c)); },
+  resetcast: b => { const c = cast.get(b.dataset.id); if (!c) return; cast.delete(c.id); delete drafts["cn-" + c.id]; delete drafts["cs-" + c.id]; write(castAt, c.id, null); toast("Character reset.", () => setCast(c.id, c)); },
   undo: () => { toastUndo?.(); toastUndo = null; $("toast").hidden = true; }
 };
 document.addEventListener("click", e => {
@@ -249,6 +250,7 @@ document.addEventListener("change", e => { const who = e.target.dataset?.cast;
     const v = e.target.value.trim();
     if (e.target.type === "file") { if (e.target.files[0]) setPicture(who, e.target.files[0]); return; }
     if (e.target.id.startsWith("cn-")) setCast(who, { name: v });
+    else if (e.target.id.startsWith("cs-")) setCast(who, { songs: v });
     else if (v !== "pic") setCast(who, { look: v, pic: "" });
     // Wait a moment, so a click that moved the focus still lands on its button.
     delete drafts[e.target.id]; drawLab(); setTimeout(render, 250);

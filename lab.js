@@ -1,6 +1,6 @@
 // The lab: one room in pixel art, a bench and a character for each agent. Drawing and movement only, no Claude calls.
 const HEROES = { manager: { hero: "Devika" }, analysis: { hero: "Rufus" }, prd: { hero: "Noor" }, tests: { hero: "Kofi" } };
-const LOOKS = { manager: "Dark bun and wine coat", analysis: "Ginger curls and round glasses", prd: "Messy waves and orange scarf", tests: "Twists, beard and lab coat", other: "Blue-black bob and lab coat", parted: "Swept hair and green coat", braid: "Side braid and teal coat", silver: "Silver hair and long coat", sunset: "Messy brown hair and sunset jacket" };
+const LOOKS = { manager: "Dark bun and wine coat", analysis: "Ginger curls and round glasses", prd: "Messy waves and orange scarf", tests: "Twists, beard and lab coat", other: "Blue-black bob and lab coat", parted: "Swept hair and green coat", braid: "Side braid and teal coat", silver: "Silver hair and long coat", sunset: "Messy brown hair and sunset jacket", cream: "Red beard, shades and cream suit" };
 // The colour of the role on each nameplate.
 const ROLE = { manager: "#8a2b3a", analysis: "#12666f", prd: "#34408c", tests: "#8a4310", other: "#4a5a2b" };
 // Agents you add start with one of the four spare looks.
@@ -51,7 +51,7 @@ function drawPerson(g, f, x, y, { arms = "down", back = false, blink = false, bo
 }
 
 // The room itself never changes, so it is drawn once. An industrial chemistry lab somewhere hot and dry.
-function drawRoom(n) {
+function drawRoom(n, booth) {
   const H = roomHeight(n), c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
   const r = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
   // stained concrete floor with drains
@@ -83,9 +83,11 @@ function drawRoom(n) {
   for (const [x, col] of [[273, "#b5452f"], [280, "#4e7a5a"]]) { r(x, 30, 6, 38, INK); r(x + 1, 32, 4, 35, col); r(x + 2, 28, 2, 3, "#d9d2c0"); }
   // manager's raised steel platform with a striped edge
   r(100, TOP - 16, 88, 42, "#5e6a68"); r(100, TOP - 16, 88, 2, "#8d9998"); for (let x = 102; x < 188; x += 6) r(x, TOP - 12, 3, 1, "#707d7a"); r(100, TOP + 22, 88, 5, "#e0a92e"); for (let x = 102; x < 186; x += 8) r(x, TOP + 22, 4, 5, INK);
-  // drums and crates on the left, a battered sofa on the right
-  for (const [x, y, col] of [[10, 98, "#b5652f"], [27, 98, "#47706c"], [18, 110, "#b5652f"]]) { r(x, y, 16, 21, INK); r(x + 1, y + 1, 14, 19, col); r(x + 1, y + 1, 14, 3, "#d9d2c0"); r(x + 1, y + 9, 14, 1, INK); r(x + 5, y + 12, 6, 5, "#e8dfc8"); }
-  r(48, 112, 22, 18, INK); r(49, 113, 20, 16, "#a5794c"); r(49, 120, 20, 1, "#7b5733"); r(58, 113, 2, 16, "#7b5733");
+  // on the left: drums and crates, unless the DJ booth stands there (see drawBooth); on the right, a battered sofa
+  if (!booth) {
+    for (const [x, y, col] of [[10, 98, "#b5652f"], [27, 98, "#47706c"], [18, 110, "#b5652f"]]) { r(x, y, 16, 21, INK); r(x + 1, y + 1, 14, 19, col); r(x + 1, y + 1, 14, 3, "#d9d2c0"); r(x + 1, y + 9, 14, 1, INK); r(x + 5, y + 12, 6, 5, "#e8dfc8"); }
+    r(48, 112, 22, 18, INK); r(49, 113, 20, 16, "#a5794c"); r(49, 120, 20, 1, "#7b5733"); r(58, 113, 2, 16, "#7b5733");
+  }
   r(214, 100, 54, 24, INK); r(215, 101, 52, 10, "#6f4a36"); r(215, 111, 52, 11, "#8c5f45"); r(240, 111, 1, 11, "#54362a"); r(215, 104, 5, 18, "#54362a"); r(262, 104, 5, 18, "#54362a"); r(248, 113, 7, 1, "#c9a27a");
   for (let i = 0; i < n; i++) { const s = spot(i); r(s.x - 34, s.y + 20, 68, 3, i ? "#857d6e" : "#e0a92e"); }
   plant(r, 278, H - 6);
@@ -116,6 +118,7 @@ const beat = (k, n = 4) => k % n < n / 2;
 const steam = (p, x, y, k, col = "#fff") => { p(x + k % 3, y - k % 7, 1, 2, col); p(x + 3 - k % 3, y - 3 - (k + 3) % 7, 1, 2, col); };
 const note = (p, x, y) => { p(x, y, 1, 5, INK); p(x, y, 3, 1, INK); p(x - 2, y + 4, 3, 2, INK); };
 const glass = (p, x, y, col, k) => { p(x + 2, y - 2, 4, 3, "#dff3f0"); p(x, y + 1, 8, 7, "#dff3f0"); p(x, y + 3, 8, 5, col); p(x + 1 + k % 6, y + 6 - k % 4, 1, 1, "#fff"); };
+const BOOTH = 39; // where the DJ stands
 const DOINGS = {
   pour: { at: "home", chem: 1, for: 46, busy: 1, pose: k => ({ arms: "hold", bob: beat(k, 8) ? 1 : 0 }), prop: (p, k) => { p(4, -17, 5, 6, "#dff3f0"); p(4, -14, 5, 3, "#a57bd0"); if (k % 9 < 5) p(1, -12 + k % 3, 1, 4, "#a57bd0"); p(-6, -10, 7, 5, "#dff3f0"); p(-6, -5 - Math.min(4, k / 10 | 0), 7, Math.min(4, k / 10 | 0), "#a57bd0"); if (k > 34) steam(p, -5, -14, k); } },
   shake: { at: "home", chem: 1, for: 34, pose: k => ({ arms: "up", bob: beat(k, 2) ? 1 : 0 }), prop: (p, k) => { const d = beat(k, 2) ? 0 : 2; p(11 + d, -32, 3, 8, "#dff3f0"); p(11 + d, -29, 3, 5, k > 22 ? "#ef5b4c" : "#e0a92e"); } },
@@ -142,6 +145,7 @@ const DOINGS = {
   read: { at: [[228, TOP + 8], [252, TOP + 8]], for: 70, sit: 1, pose: () => ({ arms: "hold" }), prop: (p, k) => { p(-6, -14, 12, 7, "#a34d83"); p(-5, -13, 5, 5, "#fff"); p(1, -13, k % 20 < 3 ? 2 : 4, 5, "#fff"); } },
   cat: { at: "cat", for: 44, pose: k => ({ arms: "reach", low: beat(k, 6) }), prop: (p, k) => { const y = -20 - k % 9; p(16, y, 2, 2, "#ef5b4c"); p(19, y, 2, 2, "#ef5b4c"); p(16, y + 2, 5, 1, "#ef5b4c"); p(17, y + 3, 3, 1, "#ef5b4c"); p(18, y + 4, 1, 1, "#ef5b4c"); } },
   water: { at: "plant", for: 34, pose: () => ({ arms: "reach" }), prop: (p, k) => { p(12, -17, 7, 6, "#47706c"); p(19, -16, 3, 2, "#47706c"); p(21, -13 + k % 5, 1, 2, "#7fc4d8"); p(23, -11 + (k + 2) % 5, 1, 2, "#7fc4d8"); } },
+  dj: { at: [[BOOTH, TOP]], for: 260, only: "dj", pose: k => ({ arms: k % 46 > 37 ? "up" : beat(k) ? "a" : "b", bob: beat(k, 4) ? 1 : 0 }), prop: (p, k) => { p(-9, -26, 3, 5, INK); p(6, -26, 3, 5, INK); note(p, 18, -28 - k % 9); if (k % 18 > 8) note(p, -16, -30 - k % 7); } },
   inspect: { at: "crew", for: 40, only: "manager", pose: k => ({ arms: "hold", back: k % 20 < 9, bob: beat(k, 10) ? 1 : 0 }), prop: (p, k) => { if (k % 20 >= 9) { p(-5, -14, 10, 9, "#7b5733"); p(-4, -13, 8, 7, "#fff"); p(-2, -10, 1, 2, "#4d8a5c"); p(-1, -9, 1, 2, "#4d8a5c"); p(0, -11, 1, 3, "#4d8a5c"); } } }
 };
 
@@ -150,7 +154,7 @@ const LINES = {
   pour: ["Easy… easy…", "One drop too many?"], shake: ["Shaken, not measured.", "Is it meant to fizz?"], heat: ["Smells like progress!", "Low heat. LOW heat!"], drip: ["Wait for it…", "Pink! It went pink!"],
   foam: ["Uh-oh.", "Somebody get a mop!"], fog: ["Ooh, spooky.", "Very dramatic."], mix: ["Stir, don't slosh.", "New colour!"], bang: ["I'm fine!", "That was on purpose."], tubes: ["Coming through!", "Don't bump me!"],
   hood: ["Fan's on. Phew."], tank: ["Pressure's good.", "Why is it humming?"], board: ["What if we did this…", "Boxes and arrows!"], jars: ["Who took the green one?"], coffee: ["Fuel first.", "Third cup. Don't judge."],
-  sweep: ["Who made this mess?", "Oh. It was me."], dance: ["This is my song!"], plane: ["Wheee!"], phone: ["You're on mute!", "Can this be an email?"], drum: ["Heavier than it looks!"], sofa: ["Five more minutes…"],
+  sweep: ["Who made this mess?", "Oh. It was me."], dance: ["This is my song!"], plane: ["Wheee!"], phone: ["You're on mute!", "Can this be an email?"], drum: ["Heavier than it looks!"], dj: ["Hands up!", "This one's for the lab.", "Drop incoming…"], sofa: ["Five more minutes…"],
   read: ["Plot twist!"], cat: ["Who's a good cat?", "Best colleague here."], water: ["Grow, little cactus!"], inspect: ["Looking good!", "Label your jars!"], type: ["Almost done…"], notes: ["Note to self…"],
   manager: ["Any blockers?", "Great work, team!", "Who has a job for us?"], analysis: ["Numbers never nap.", "Correlation? Maybe."], prd: ["Out of scope!", "Needs one more draft."], tests: ["I can break that.", "Works on my bench."], other: ["What's next?", "Ready when you are!"]
 };
@@ -161,12 +165,12 @@ const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 const lanes = n => [LANE0, TOP + 52, ...Array.from({ length: rowsFor(n) }, (_, r) => FIRST + r * ROW + 52)];
 
 function buildLab(el, list) {
-  const n = list.length, H = roomHeight(n);
+  const n = list.length, H = roomHeight(n), booth = list.some(f => f.songs?.length);
   el.innerHTML = `<canvas width="${W * SHARP}" height="${H * SHARP}" aria-hidden="true"></canvas>${list.map((f, i) => { const s = spot(i), role = f.hero === f.name ? "" : f.name;
     return `<button class="desk" data-a="desk" data-f="${esc(f.id)}" style="left:${(s.x - 42) / W * 100}%;top:${(s.y - 34) / H * 100}%;width:${84 / W * 100}%;height:${57 / H * 100}%;--role:${ROLE[f.id] || ROLE.other}"><span class="tag"><b>${esc(f.hero)}</b>${role ? `<span>${esc(role)}</span>` : ""}</span><em class="sr"></em></button>`; }).join("")}
-    <canvas class="front" width="${W * SHARP}" height="${H * SHARP}" aria-hidden="true"></canvas>${list.map((f, i) => { const s = spot(i); return `<span class="say" style="left:${s.x / W * 100}%;bottom:${(H - s.y + 39) / H * 100}%" hidden></span>`; }).join("")}${list.map(() => '<span class="say talk" aria-hidden="true" hidden></span>').join("")}`;
+    ${booth ? `<span class="booth" style="top:${(TOP + 1) / H * 100}%"><b></b><span></span></span>` : ""}<canvas class="front" width="${W * SHARP}" height="${H * SHARP}" aria-hidden="true"></canvas>${list.map((f, i) => { const s = spot(i); return `<span class="say" style="left:${s.x / W * 100}%;bottom:${(H - s.y + 39) / H * 100}%" hidden></span>`; }).join("")}${list.map(() => '<span class="say talk" aria-hidden="true" hidden></span>').join("")}`;
   const [canvas, front] = el.querySelectorAll("canvas"), old = lab;
-  lab = { el, canvas, list, n, H, g: canvas.getContext("2d"), g2: front.getContext("2d"), room: drawRoom(n), t: 0, talks: el.querySelectorAll(".talk"), quiet: 40, job: old?.job, target: old?.target, folder: old?.folder ?? null, party: 0,
+  lab = { el, canvas, list, n, H, g: canvas.getContext("2d"), g2: front.getContext("2d"), room: drawRoom(n, booth), booth, t: 0, talks: el.querySelectorAll(".talk"), quiet: 40, job: old?.job, target: old?.target, folder: old?.folder ?? null, party: 0,
     crew: list.map((f, i) => ({ f, i, state: "off", x: spot(i).x, y: spot(i).y, path: [], wave: 0, k: 0 })), cat: { x: 150, y: TOP + 52, path: [], act: "sit", k: 0, long: 30, dir: 1 } };
   for (const g of [lab.g, lab.g2]) { g.scale(SHARP, SHARP); g.imageSmoothingEnabled = false; }
   fit(); clearInterval(timer); timer = setInterval(() => { if (!document.hidden && !still()) { move(lab); paint(lab); } }, TICK);
@@ -199,6 +203,10 @@ function pick(L, a) {
   if (a.f.id === "manager") names.push("inspect", "inspect", "inspect");
   // It is a lab: about two times in three, pick some chemistry.
   if (Math.random() < .66) names = names.filter(k => DOINGS[k].chem);
+  // Anyone with a song list heads for the booth when it is free, and the music tempts others to dance.
+  const booth = L.crew.some(b => b !== a && (b.doing === "dj" || b.goal?.[0] === BOOTH && b.goal[1] === TOP));
+  if (a.f.songs?.length && !booth && a.last !== "dj" && Math.random() < .7) names = ["dj"];
+  else if (L.crew.some(b => b.doing === "dj") && a.last !== "dance" && Math.random() < .2) names = ["dance"];
   const free = (x, y) => !L.crew.some(b => b !== a && b.goal && Math.abs(b.goal[0] - x) < 22 && Math.abs(b.goal[1] - y) < 8);
   for (let tries = 0; tries < 12; tries++) {
     const name = names[Math.random() * names.length | 0], d = DOINGS[name], s = spot(a.i), ls = lanes(L.n); let goal;
@@ -210,6 +218,7 @@ function pick(L, a) {
     else goal = d.at[Math.random() * d.at.length | 0];
     if (d.at !== "home" && !free(...goal)) continue;
     a.goal = goal; a.last = name; a.path = route(L, a, ...goal); a.doing = null; a.dir = goal[0] > 150 ? -1 : 1;
+    if (name === "dj") { const rest = a.f.songs.filter(t => t !== a.song); a.song = rest[Math.random() * rest.length | 0] || a.f.songs[0]; }
     a.then = () => { a.doing = name; a.k = 0; a.long = d.for * (.8 + Math.random() * .6) | 0; }; return;
   }
 }
@@ -286,7 +295,7 @@ function moveCat(L) {
   if (act === "chase") {
     if (!ls.includes(c.y)) c.path = route(L, c, 96, TOP + 52);
     const left = Math.random() < .5; L.mouse = { x: left ? 2 : W - 2, dir: left ? 1 : -1, turns: 1 + Math.random() * 2 | 0, skid: 0 };
-  } else c.path = act === "crate" ? route(L, c, 59, TOP + 4) : act === "stretch" || act === "groom" ? [] : route(L, c, 20 + Math.random() * 244 | 0, lane());
+  } else c.path = act === "crate" ? L.booth ? route(L, c, 79, TOP - 8) : route(L, c, 59, TOP + 4) : act === "stretch" || act === "groom" ? [] : route(L, c, 20 + Math.random() * 244 | 0, lane());
 }
 function drawCat(g, L) {
   const c = L.cat, t = L.t, k = c.k, F = "#e58b3c", D = "#bd6a26", C = "#ffe1b8", going = c.path.length > 0, y0 = c.y + 3;
@@ -304,6 +313,17 @@ function drawCat(g, L) {
   else if (c.act === "chase") { if (k < 14) { const w = k % 2; b(-9 - w, -8, 13, 6, INK); b(-8 - w, -7, 11, 4, F); for (const x of [-6, -3, 0]) b(x - w, -7, 1, 3, D); b(-7, -2, 3, 2, D); b(1, -2, 4, 2, F); b(-11 + w, -12, 2, 5, F); head(2, -10); sign(5, -24, "!"); } else { standing(t % 2, true); if (L.mouse?.skid) for (const x of [-14, -10]) b(x, -2 - t % 3, 3, 2, "#e2dccd"); } }
   else { seated(0); if (c.act === "lost") sign(2, -31, "?"); }
   const m = L.mouse; if (m && !(c.act === "chase" && going)) { const q = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(m.dir > 0 ? m.x + x : m.x - x - w, y0 + y, w, h); }; q(-4, -5, 8, 5, INK); q(-3, -4, 6, 3, "#b9b4b0"); q(0, -6, 2, 2, "#e9a6a0"); q(2, -3, 1, 1, INK); q(4, -2, 1, 1, "#e9a6a0"); q(-8, -2 - t % 2, 4, 1, "#e9a6a0"); q(-2 + t % 2, 0, 1, 1, INK); q(2 - t % 2, 0, 1, 1, INK); }
+}
+const playing = L => L.crew.find(a => a.doing === "dj" && !a.path.length && !onJob(a) && !a.carry && !L.party);
+// The DJ booth: two decks and a mixer in front of the DJ, and a speaker that the cat likes to sleep on.
+function drawBooth(g, L) {
+  const on = !!playing(L), t = L.t, y = TOP - 6, r = (a, b, w, h, col) => { g.fillStyle = col; g.fillRect(a, y + b, w, h); };
+  r(7, -1, 64, 28, INK); r(8, 0, 62, 4, "#4a5160"); r(8, 4, 62, 2, "#2f3542"); r(8, 6, 62, 20, "#20242f");
+  for (let k = 0; k < 15; k++) r(9 + k * 4, 4, 2, 1, on ? ["#ff5fa2", "#ffd45e", "#59e0d0"][(k + (t >> 1)) % 3] : "#59606e");
+  for (const x of [10, 52]) { r(x, -5, 16, 8, INK); r(x + 1, -4, 14, 6, "#8d95a5"); r(x + 3, -4, 9, 6, "#14161d"); r(x + 2, -3, 11, 4, "#14161d"); r(x + 6, -2, 3, 2, "#ff5fa2"); if (on) { const [a, b] = [[3, -3], [9, -3], [11, -1], [9, 1], [4, 1], [2, -1]][t % 6]; r(x + a, b, 2, 1, "#aab2c2"); } r(x + 12, -4, 1, 5, "#e3e6e0"); }
+  r(29, -3, 20, 6, INK); r(30, -2, 18, 4, "#3a4150"); for (let k = 0; k < 5; k++) { const h = on ? 1 + (t * (k + 2) + k) % 3 : 1; r(31 + k * 3, 1 - h, 2, h, k > 3 ? "#ff5fa2" : "#59e0d0"); }
+  const p = on && t % 4 < 2 ? 1 : 0;
+  r(73, 1, 14, 26, INK); r(74, 2, 12, 24, "#3b414e"); r(77 - p, 4 - p, 6 + p * 2, 5 + p * 2, INK); r(79, 6, 2, 1, "#8d95a5"); r(75 - p, 12 - p, 10 + p * 2, 10 + p * 2, INK); r(77, 14, 6, 6, "#59606e"); r(79, 16, 2, 2, "#c3cad6");
 }
 function person(g, L, a) {
   const walking = a.path.length > 0, b = L.t + a.i * 3, d = !walking && DOINGS[a.doing];
@@ -330,6 +350,7 @@ function paint(L) {
   for (const x of [88, 184, 224]) for (let k = 0; k < 3; k++) { const h = (t + k * 5 + x) % 15; px(x + (h >> 2) % 2, 10 + h, 3, 2, `rgba(255,255,255,${.5 - h / 32})`); }
   const behind = L.crew.filter(a => L.list.some((_, i) => spot(i).y === a.y) || a.y === LANE0 || a.y === TOP + 8), things = [];
   L.list.forEach((f, i) => { const a = L.crew[i], here = isHome(a); things.push({ y: spot(i).y + 16, draw: () => bench(g, f, i, a.state === "running" || here && !!DOINGS[a.doing]?.busy, t, L.folder === f.id) }); });
+  if (L.booth) things.push({ y: TOP + 16, draw: () => drawBooth(g, L) });
   for (const a of behind) things.push({ y: a.y, draw: () => person(g, L, a) });
   things.sort((a, b) => a.y - b.y).forEach(o => o.draw());
   // Anyone out on the floor is drawn above the name plates, so they are never cut off.
@@ -342,5 +363,9 @@ function paint(L) {
     if (b.textContent !== a.line) b.textContent = a.line;
     b.style.left = x + "%"; b.style.bottom = (H - a.y + 40) / H * 100 + "%"; b.style.setProperty("--tail", (a.x / W * 100 - x) / 100 * L.el.clientWidth + "px");
   });
+  if (L.booth) { // the sign on the booth: who is playing, and which song
+    const dj = playing(L), [who, song] = L.el.querySelector(".booth").children, a = dj ? dj.f.hero : "DJ booth", b = dj ? "♪ " + dj.song : "Nobody playing";
+    if (who.textContent !== a) who.textContent = a; if (song.textContent !== b) song.textContent = b; who.parentNode.classList.toggle("on", !!dj);
+  }
   L.canvas.dataset.folder = L.folder || "";
 }

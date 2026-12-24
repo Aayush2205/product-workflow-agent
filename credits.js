@@ -11,7 +11,8 @@ const CREDITS = [
    "Swept hair and green coat",
    "Side braid and teal coat",
    "Silver hair and long coat",
-   "Messy brown hair and sunset jacket"
+   "Messy brown hair and sunset jacket",
+   "Red beard, shades and cream suit"
   ],
   "authors": [
    "Benjamin K. Smith (BenCreating)",
@@ -182,7 +183,8 @@ const CREDITS = [
    "Blue-black bob and lab coat",
    "Swept hair and green coat",
    "Silver hair and long coat",
-   "Messy brown hair and sunset jacket"
+   "Messy brown hair and sunset jacket",
+   "Red beard, shades and cream suit"
   ],
   "authors": [
    "JaidynReiman",
@@ -212,7 +214,8 @@ const CREDITS = [
    "Kofi",
    "Swept hair and green coat",
    "Silver hair and long coat",
-   "Messy brown hair and sunset jacket"
+   "Messy brown hair and sunset jacket",
+   "Red beard, shades and cream suit"
   ],
   "authors": [
    "bluecarrot16",
@@ -275,7 +278,8 @@ const CREDITS = [
    "Rufus",
    "Swept hair and green coat",
    "Side braid and teal coat",
-   "Silver hair and long coat"
+   "Silver hair and long coat",
+   "Red beard, shades and cream suit"
   ],
   "authors": [
    "ElizaWy",
@@ -306,7 +310,8 @@ const CREDITS = [
    "Swept hair and green coat",
    "Side braid and teal coat",
    "Silver hair and long coat",
-   "Messy brown hair and sunset jacket"
+   "Messy brown hair and sunset jacket",
+   "Red beard, shades and cream suit"
   ],
   "authors": [
    "bluecarrot16",
@@ -360,7 +365,8 @@ const CREDITS = [
   "for": [
    "Noor",
    "Swept hair and green coat",
-   "Side braid and teal coat"
+   "Side braid and teal coat",
+   "Red beard, shades and cream suit"
   ],
   "authors": [
    "bluecarrot16"
@@ -445,7 +451,8 @@ const CREDITS = [
  {
   "name": "Medium Beard",
   "for": [
-   "Kofi"
+   "Kofi",
+   "Red beard, shades and cream suit"
   ],
   "authors": [
    "ElizaWy"
@@ -607,6 +614,48 @@ const CREDITS = [
   ],
   "notes": [
    "original by wulax; tweaks and further recolors by bluecarrot16; cleanup and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman"
+  ]
+ },
+ {
+  "name": "Cowlick",
+  "for": [
+   "Red beard, shades and cream suit"
+  ],
+  "authors": [
+   "ElizaWy",
+   "bluecarrot16"
+  ],
+  "licenses": [
+   "CC0"
+  ],
+  "urls": [
+   "https://opengameart.org/content/lpc-hair",
+   "https://github.com/ElizaWy/LPC/blob/main/Characters/Hair",
+   "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+  ],
+  "notes": [
+   "Original by bluecarrot16, animated by ElizaWy."
+  ]
+ },
+ {
+  "name": "Shades",
+  "for": [
+   "Red beard, shades and cream suit"
+  ],
+  "authors": [
+   "JaidynReiman",
+   "Thane Brimhall (pennomi)",
+   "laetissima"
+  ],
+  "licenses": [
+   "CC-BY-SA 3.0",
+   "GPL 3.0"
+  ],
+  "urls": [
+   "https://opengameart.org/content/lpc-base-character-expressions"
+  ],
+  "notes": [
+   "Original by Pennomi, repositioning and recolors by JaidynReiman."
   ]
  }
 ];

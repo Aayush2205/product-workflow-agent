@@ -4,7 +4,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 **Licence:** the finished character sheets (`crew/*.png`) are shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). If you reuse them, keep these credits, say what you changed and share your version under the same licence. This covers only the pictures in this folder, not the code or the rest of the lab.
 
-**What was changed:** the parts were layered into nine characters and recoloured, the white coats were made a cooler white, one shirt was turned into a two-tone jacket with a zip, its stubble was softened and it was given a smile, one shirt was turned into a two-tone jacket with a zip, its stubble was softened, a blink frame was added, and only the poses this app uses were kept.
+**What was changed:** the parts were layered into ten characters and recoloured. The white coats were made a cooler white, one shirt became a two-tone jacket with a zip, one suit was given a cream colour and a black tie, stubble was softened, sunglasses were darkened, a smile and a blink frame were added, and only the poses this app uses were kept.
 
 | Sheet | Character |
 |---|---|
@@ -17,12 +17,13 @@ The characters in this folder are built from open-licensed pixel art made for th
 | `braid.png` | Side braid and teal coat |
 | `silver.png` | Silver hair and long coat |
 | `sunset.png` | Messy brown hair and sunset jacket |
+| `cream.png` | Red beard, shades and cream suit |
 
 ## Parts and artists
 
 ### Body Color
 
-- **Used for:** Devika, Rufus, Noor, Kofi, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat, Messy brown hair and sunset jacket
+- **Used for:** Devika, Rufus, Noor, Kofi, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat, Messy brown hair and sunset jacket, Red beard, shades and cream suit
 - **Artists:** Benjamin K. Smith (BenCreating), bluecarrot16, TheraHedwig, Evert, MuffinElZangano, Durrani, Pierre Vigier (pvigier), ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike), JaidynReiman, Eliza Wyatt (ElizaWy)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <https://opengameart.org/content/lpc-ladies>, <https://opengameart.org/content/lpc-7-womens-shirts>, <https://opengameart.org/content/lpc-jump-expanded>, <https://opengameart.org/content/lpc-be-seated>, <https://opengameart.org/content/lpc-revised-character-basics>, <https://gitlab.com/vagabondgame/lpc-characters>, <https://opengameart.org/content/lpc-male-jumping-animation-by-durrani>, <https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle>, <https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads>, <https://opengameart.org/content/lpc-character-bases>
@@ -75,7 +76,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Basic Shoes
 
-- **Used for:** Devika, Rufus, Blue-black bob and lab coat, Swept hair and green coat, Silver hair and long coat, Messy brown hair and sunset jacket
+- **Used for:** Devika, Rufus, Blue-black bob and lab coat, Swept hair and green coat, Silver hair and long coat, Messy brown hair and sunset jacket, Red beard, shades and cream suit
 - **Artists:** JaidynReiman, bluecarrot16, Johannes Sjölund (wulax), Joe White
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <http://opengameart.org/content/lpc-clothing-updates>, <https://opengameart.org/content/lpc-expanded-socks-shoes>
@@ -84,7 +85,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Human Male
 
-- **Used for:** Rufus, Kofi, Swept hair and green coat, Silver hair and long coat, Messy brown hair and sunset jacket
+- **Used for:** Rufus, Kofi, Swept hair and green coat, Silver hair and long coat, Messy brown hair and sunset jacket, Red beard, shades and cream suit
 - **Artists:** bluecarrot16, Benjamin K. Smith (BenCreating), Stephen Challener (Redshrike)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-character-bases>
@@ -109,7 +110,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Longsleeve 2 Buttoned
 
-- **Used for:** Rufus, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat
+- **Used for:** Rufus, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat, Red beard, shades and cream suit
 - **Artists:** ElizaWy, JaidynReiman, Stephen Challener (Redshrike), Johannes Sjölund (wulax)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt)
 - **Sources:** <http://opengameart.org/content/lpc-revised-character-basics>, <https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>, <https://opengameart.org/content/lpc-expanded-simple-shirts>
@@ -118,7 +119,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Pants
 
-- **Used for:** Rufus, Noor, Kofi, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat, Messy brown hair and sunset jacket
+- **Used for:** Rufus, Noor, Kofi, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat, Messy brown hair and sunset jacket, Red beard, shades and cream suit
 - **Artists:** bluecarrot16, JaidynReiman, ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike), Joe White
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <https://opengameart.org/content/lpc-expanded-pants>, <http://opengameart.org/content/lpc-clothing-updates>
@@ -136,11 +137,11 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Collared coat
 
-- **Used for:** Noor, Swept hair and green coat, Side braid and teal coat
+- **Used for:** Noor, Swept hair and green coat, Side braid and teal coat, Red beard, shades and cream suit
 - **Artists:** bluecarrot16
 - **Original licences:** [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/lpc-gentleman>, <https://opengameart.org/content/lpc-pirates>
-- **Original files:** `spritesheets/torso/jacket/collared/male/slash/forest.png`, `spritesheets/torso/jacket/collared/male/slash/navy.png`, `spritesheets/torso/jacket/collared/male/slash/teal.png`, `spritesheets/torso/jacket/collared/male/spellcast/forest.png`, `spritesheets/torso/jacket/collared/male/spellcast/navy.png`, `spritesheets/torso/jacket/collared/male/spellcast/teal.png`, `spritesheets/torso/jacket/collared/male/thrust/forest.png`, `spritesheets/torso/jacket/collared/male/thrust/navy.png`, `spritesheets/torso/jacket/collared/male/thrust/teal.png`, `spritesheets/torso/jacket/collared/male/walk/forest.png`, `spritesheets/torso/jacket/collared/male/walk/navy.png`, `spritesheets/torso/jacket/collared/male/walk/teal.png`
+- **Original files:** `spritesheets/torso/jacket/collared/male/slash/forest.png`, `spritesheets/torso/jacket/collared/male/slash/navy.png`, `spritesheets/torso/jacket/collared/male/slash/teal.png`, `spritesheets/torso/jacket/collared/male/slash/white.png`, `spritesheets/torso/jacket/collared/male/spellcast/forest.png`, `spritesheets/torso/jacket/collared/male/spellcast/navy.png`, `spritesheets/torso/jacket/collared/male/spellcast/teal.png`, `spritesheets/torso/jacket/collared/male/spellcast/white.png`, `spritesheets/torso/jacket/collared/male/thrust/forest.png`, `spritesheets/torso/jacket/collared/male/thrust/navy.png`, `spritesheets/torso/jacket/collared/male/thrust/teal.png`, `spritesheets/torso/jacket/collared/male/thrust/white.png`, `spritesheets/torso/jacket/collared/male/walk/forest.png`, `spritesheets/torso/jacket/collared/male/walk/navy.png`, `spritesheets/torso/jacket/collared/male/walk/teal.png`, `spritesheets/torso/jacket/collared/male/walk/white.png`
 
 ### Scarf
 
@@ -170,7 +171,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Medium Beard
 
-- **Used for:** Kofi
+- **Used for:** Kofi, Red beard, shades and cream suit
 - **Artists:** ElizaWy
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt)
 - **Sources:** <https://github.com/ElizaWy/LPC/tree/main/Characters/Hair>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>
@@ -235,3 +236,21 @@ The characters in this folder are built from open-licensed pixel art made for th
 - **Sources:** <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <http://opengameart.org/content/lpc-clothing-updates>, <https://opengameart.org/content/lpc-revised-character-basics>, <https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>, <https://opengameart.org/content/lpc-expanded-simple-shirts>
 - **Notes:** original by wulax; tweaks and further recolors by bluecarrot16; cleanup and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman
 - **Original files:** `spritesheets/torso/clothes/longsleeve/longsleeve/male/slash.png`, `spritesheets/torso/clothes/longsleeve/longsleeve/male/spellcast.png`, `spritesheets/torso/clothes/longsleeve/longsleeve/male/thrust.png`, `spritesheets/torso/clothes/longsleeve/longsleeve/male/walk.png`
+
+### Cowlick
+
+- **Used for:** Red beard, shades and cream suit
+- **Artists:** ElizaWy, bluecarrot16
+- **Original licences:** [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- **Sources:** <https://opengameart.org/content/lpc-hair>, <https://github.com/ElizaWy/LPC/blob/main/Characters/Hair>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>
+- **Notes:** Original by bluecarrot16, animated by ElizaWy.
+- **Original files:** `spritesheets/hair/cowlick/adult/slash.png`, `spritesheets/hair/cowlick/adult/spellcast.png`, `spritesheets/hair/cowlick/adult/thrust.png`, `spritesheets/hair/cowlick/adult/walk.png`
+
+### Shades
+
+- **Used for:** Red beard, shades and cream suit
+- **Artists:** JaidynReiman, Thane Brimhall (pennomi), laetissima
+- **Original licences:** [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
+- **Sources:** <https://opengameart.org/content/lpc-base-character-expressions>
+- **Notes:** Original by Pennomi, repositioning and recolors by JaidynReiman.
+- **Original files:** `spritesheets/facial/glasses/shades/adult/slash/black.png`, `spritesheets/facial/glasses/shades/adult/spellcast/black.png`, `spritesheets/facial/glasses/shades/adult/thrust/black.png`, `spritesheets/facial/glasses/shades/adult/walk/black.png`

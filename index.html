@@ -63,6 +63,10 @@ header button{border-color:#fff}header button.go{background:#fff;color:#13242e;b
 .tag span{background:var(--role);color:#fff;font-size:clamp(10px,1.65cqw,13px);font-weight:600;padding:.28em .9em .2em;overflow:hidden;text-overflow:ellipsis}
 .tag::after{content:"";position:absolute;right:-5px;top:-5px;width:8px;height:8px;background:#9aa5a2;box-shadow:0 0 0 2px #1b2230}
 .review .tag::after{background:#ffd45e}.running .tag::after{background:#7ff0df}.approved .tag::after{background:#8fd17f}
+/* the sign on the DJ booth: who is playing, and which song */
+.booth{position:absolute;left:3.1%;top:0;width:20.9%;height:0;color:#8d95a5;font-size:clamp(9px,1.6cqw,13px);line-height:1.2;text-align:center}
+.booth b,.booth>span{display:block;overflow:hidden}.booth b{white-space:nowrap;text-overflow:ellipsis;font-weight:800}.booth>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.booth.on b{color:#ffd45e}.booth.on>span{color:#7ff0df}
 .front{position:absolute;inset:0;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .say{position:absolute;transform:translateX(-50%);width:max-content;max-width:30%;background:#fff;color:#1b2230;padding:3px 8px;font-size:13px;line-height:1.25;font-weight:600;box-shadow:0 0 0 3px #1b2230;overflow-wrap:anywhere;pointer-events:none}
@@ -76,7 +80,7 @@ header button{border-color:#fff}header button.go{background:#fff;color:#13242e;b
 @media(min-width:861px) and (min-height:700px){#lab{position:sticky;top:12px}}
 @media(max-width:1080px){.ask{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){#stage{grid-template-columns:minmax(0,1fr);gap:20px}#back{display:inline-block}}
-@media(max-width:560px){.tag span{display:none}.tag b{padding:.2em .5em}.tag::after{width:6px;height:6px}}
+@media(max-width:560px){.tag span{display:none}.tag b{padding:.2em .4em;font-size:11px}.booth{height:auto;background:#20242f;padding-bottom:2px}.tag::after{width:6px;height:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <header class="top"><h1>Product workflow agent</h1><nav class="row" style="margin:0"><button id="v-jobs" data-a="view" data-v="jobs">Work</button><button id="v-agents" data-a="view" data-v="agents">Edit the team</button></nav></header>
