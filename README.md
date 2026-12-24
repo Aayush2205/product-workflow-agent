@@ -1,23 +1,44 @@
 # Product workflow agent
 
-A pixel art lab where a small team of AI agents takes a product idea from analysis to test cases. You stay in charge: nothing moves to the next agent until you approve or skip the step.
+A small team of AI agents that takes a product idea from analysis to test cases, shown as a pixel art lab. A manager agent plans the work, specialist agents do one step each, and nothing moves forward until you approve or skip it.
 
 ![The lab: Fred Again playing at the DJ booth while Hugel and Kofi mix chemicals, Noor dances and the cat naps on the speaker](docs/lab.png)
 
+**Contents:** [What it does](#what-it-does) · [Try it](#try-it) · [How it works](#how-it-works) · [The lab](#the-lab) · [Teach the agents](#teach-the-agents) · [Run it](#run-it) · [For developers](#for-developers) · [What's next](#whats-next) · [Art credits](#art-credits) · [Good to know](#good-to-know)
+
 ## What it does
 
-You describe what you need, such as "find where new investors drop off, write a PRD for the fix, then write its test cases". The manager splits that into jobs, and each specialist does one step.
+Moving a feature from "something is wrong in the funnel" to "ready to test" means writing an analysis, a product requirements document (PRD) and test cases, each based on the one before. This app gives each of those to its own agent and keeps you in charge of the handovers.
 
-| Character | Job |
-|---|---|
-| **Fred Again**, Manager | Splits your request into jobs and gives each step to the right person |
-| **Hugel**, Analysis | Finds the main problem in your numbers and suggests likely causes |
-| **Noor**, PRD | Turns the approved analysis into a product requirements document |
-| **Kofi**, Test cases | Writes test cases from the approved PRD |
+| Character | Role | What they do |
+|---|---|---|
+| **Fred Again** | Manager | Splits your request into jobs and gives each step to the right agent |
+| **Hugel** | Analysis | Finds the main problem in your numbers and suggests likely causes |
+| **Noor** | PRD | Turns the approved analysis into a PRD |
+| **Kofi** | Test cases | Writes test cases from the approved PRD |
 
-You can rename the crew, use your own pictures, change their instructions or add new agents from **Edit the team**.
+## Try it
 
-## How a job moves
+You need the app open on claude.ai (see [Run it](#run-it)). You don't need any data of your own.
+
+![The app with the sample request filled in, ready to send to the manager](docs/app.png)
+
+1. Click **Use made-up sample data**. It fills in a request and some funnel numbers.
+2. Click **Send to Fred Again**. He plans the job.
+3. Go to Hugel's bench and click **Start Hugel**.
+4. Read the analysis. You can edit it, or write what should change and click **Redo with this feedback**.
+5. Click **Approve and send to Noor**, then do the same for the PRD and the test cases.
+6. Click **Copy the whole job** to paste the finished work into your own documents.
+
+To use your own numbers, paste one funnel step per line as `step name, users`:
+
+```
+Opened Invest tab, 42000
+Viewed a fund, 23100
+Started KYC, 11800
+```
+
+## How it works
 
 ```mermaid
 flowchart LR
@@ -31,50 +52,74 @@ flowchart LR
   C --> Done([Job complete])
 ```
 
-1. **You write a request.** You can also paste funnel numbers, one step per line: `step name, users`.
-2. **The manager plans it.** The app sends your request and the list of agents to Claude, which returns a plan. The app checks the plan before showing it.
-3. **You start a step.** That agent gets its own instructions, your numbers and the work you've approved so far.
-4. **You review the result.** Edit it, ask for a redo with feedback, approve it or skip it.
-5. **The next agent takes over.** The character carries the folder to the next bench.
+- **Every agent is Claude with different instructions.** An agent sees its own instructions, your request, your numbers and the steps you've approved so far.
+- **The manager only plans.** The app checks the plan before showing it, and each job uses only the agents it needs.
+- **The app does the maths.** It calculates the drop-off figures itself, so Claude explains the numbers but doesn't work them out.
+- **Agents don't learn from past jobs.** To change how one works for good, change its instructions.
 
-The app calculates the drop-off figures itself, so Claude explains the numbers but doesn't work them out.
+## The lab
 
-When the crew has no work, they mix chemicals, drink coffee, nap and chat. The cat sleeps, plays and chases a mouse. Anyone with a song list also plays at a DJ booth, where a sign shows who is playing and which song. There is no sound. This is only animation and doesn't use Claude.
+The characters show what is happening:
 
-## Running it
+- **Working:** the agent stays at their bench.
+- **Waiting for you:** they raise their hands and ask you to check their work.
+- **Approved:** they carry the job folder to the next bench.
+- **The light on each nameplate** is blue-green for working, yellow for waiting for your review and green for approved.
 
-**With Claude:** the full app runs as an artifact on [claude.ai](https://claude.ai), which provides the AI, saving and picture uploads. Each person uses their own Claude account.
+With no work to do, the crew mix chemicals, drink coffee, dance and nap. Fred Again and Hugel take turns at the DJ booth, where a sign shows who is playing and which song (there is no sound). The cat sleeps, plays and chases a mouse. This is only animation and doesn't use Claude.
 
-**From this repo:** you can see the lab, but the agents can't run and nothing is saved.
+## Teach the agents
+
+Click **Edit the team** in the app. No code is needed.
+
+- **Change how an agent works:** edit **Instructions it follows**.
+- **Add an agent:** give it a name, one line on what it does and its instructions. The manager uses that one line to decide when to give it work.
+- **Change a character:** pick a new name, one of ten looks or your own picture.
+- **Make someone a DJ:** open **DJ songs** and add one song per line.
+
+## Run it
+
+| Where | What works |
+|---|---|
+| **On [claude.ai](https://claude.ai)**, as an artifact | Everything. The owner has to share the app with you, and you use your own Claude account. |
+| **From this repo** | You can look around the lab, but the agents can't run and nothing is saved. |
+
+To look around from this repo, run this in the project folder, then open `http://localhost:8000`:
 
 ```
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
-
 To run the agents outside claude.ai, you would need to add a small server that holds a Claude API key, plus a database. Never put an API key in these files.
 
-## Files
+## For developers
+
+It is plain HTML, CSS and JavaScript, with nothing to install or build.
 
 | File | What it does |
 |---|---|
 | `index.html` | The page and its styling |
 | `logic.js` | The agents' instructions, prompts and funnel calculations |
-| `lab.js` | The room, characters, cat, activities and speech bubbles |
+| `lab.js` | The room, characters, cat, DJ booth and speech bubbles |
 | `app.js` | Buttons, saving and calls to Claude |
-| `crew/` | The character pictures, with their [credits](crew/CREDITS.md) |
+| `crew/` | The character pictures and their [credits](crew/CREDITS.md) |
 | `credits.js` | The artist credits shown at the bottom of the app |
 
-## Changing things
+| To change | Edit |
+|---|---|
+| The built-in agents' instructions | `BUILT_IN` in `logic.js` |
+| The starting names, looks and songs | `HEROES` in `lab.js` |
+| What the crew does between jobs | `DOINGS` in `lab.js` |
+| What they say | `LINES` in `lab.js` |
+| How often the cat does each thing | `CAT` in `lab.js` |
 
-- **How an agent thinks:** edit `BUILT_IN` in `logic.js`.
-- **What the crew does when idle:** add to `DOINGS` in `lab.js`.
-- **What they say:** edit `LINES` in `lab.js`.
-- **Who is a DJ:** open **DJ songs** under a character in **Edit the team** and add one song per line. The booth appears once someone has a song.
-- **What the cat does:** `CAT` in `lab.js` sets how long each activity lasts and how often it happens.
+## What's next
 
-- **How the crew looks:** pick from ten looks in **Edit the team**. Each one is a sheet of poses in `crew/`.
+This is version 1: you paste in the numbers and approve each step. These ideas for version 2 aren't built yet:
+
+- Let the analysis agent read data directly from tools such as Amplitude and Databricks.
+- Use related Confluence pages and Jira tickets when writing the PRD, and create tickets from approved test cases.
+- Check a funnel every day and send an alert when it drops.
 
 ## Art credits
 
@@ -84,6 +129,6 @@ The pictures in `crew/` are shared under [CC BY-SA 3.0](https://creativecommons.
 
 ## Good to know
 
-- Fred Again and Hugel are a fan tribute to two DJs. This project isn't connected to or endorsed by them.
 - Claude can make mistakes. Review every step, especially anything about regulations or disclosures.
 - The sample numbers are made up. Don't paste confidential company data unless you're allowed to.
+- Fred Again and Hugel are a fan tribute to two DJs. This project isn't connected to or endorsed by them.
