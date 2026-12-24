@@ -8,22 +8,22 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 | Sheet | Character |
 |---|---|
-| `manager.png` | Devika: Dark bun and wine coat |
-| `analysis.png` | Rufus: Ginger curls and round glasses |
+| `manager.png` | Dark bun and wine coat |
+| `analysis.png` | Ginger curls and round glasses |
 | `prd.png` | Noor: Messy waves and orange scarf |
 | `tests.png` | Kofi: Twists, beard and lab coat |
 | `other.png` | Blue-black bob and lab coat |
 | `parted.png` | Swept hair and green coat |
 | `braid.png` | Side braid and teal coat |
 | `silver.png` | Silver hair and long coat |
-| `sunset.png` | Messy brown hair and sunset jacket |
-| `cream.png` | Red beard, shades and cream suit |
+| `sunset.png` | Fred Again: Messy brown hair and sunset jacket |
+| `cream.png` | Hugel: Red beard, shades and cream suit |
 
 ## Parts and artists
 
 ### Body Color
 
-- **Used for:** Devika, Rufus, Noor, Kofi, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat, Messy brown hair and sunset jacket, Red beard, shades and cream suit
+- **Used for:** Dark bun and wine coat, Ginger curls and round glasses, Noor, Kofi, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat, Fred Again, Hugel
 - **Artists:** Benjamin K. Smith (BenCreating), bluecarrot16, TheraHedwig, Evert, MuffinElZangano, Durrani, Pierre Vigier (pvigier), ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike), JaidynReiman, Eliza Wyatt (ElizaWy)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <https://opengameart.org/content/lpc-ladies>, <https://opengameart.org/content/lpc-7-womens-shirts>, <https://opengameart.org/content/lpc-jump-expanded>, <https://opengameart.org/content/lpc-be-seated>, <https://opengameart.org/content/lpc-revised-character-basics>, <https://gitlab.com/vagabondgame/lpc-characters>, <https://opengameart.org/content/lpc-male-jumping-animation-by-durrani>, <https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle>, <https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads>, <https://opengameart.org/content/lpc-character-bases>
@@ -32,7 +32,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Human Female
 
-- **Used for:** Devika, Noor, Blue-black bob and lab coat, Side braid and teal coat
+- **Used for:** Dark bun and wine coat, Noor, Blue-black bob and lab coat, Side braid and teal coat
 - **Artists:** bluecarrot16, Benjamin K. Smith (BenCreating), Stephen Challener (Redshrike)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/>, <https://opengameart.org/content/lpc-character-bases>
@@ -41,7 +41,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Bangs bun
 
-- **Used for:** Devika
+- **Used for:** Dark bun and wine coat
 - **Artists:** ElizaWy, bluecarrot16
 - **Original licences:** [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - **Sources:** <https://opengameart.org/content/lpc-hair>, <https://github.com/ElizaWy/LPC/blob/main/Characters/Hair>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>
@@ -50,7 +50,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Longsleeve 2 VNeck
 
-- **Used for:** Devika, Noor, Kofi, Blue-black bob and lab coat
+- **Used for:** Dark bun and wine coat, Noor, Kofi, Blue-black bob and lab coat
 - **Artists:** ElizaWy, JaidynReiman, Stephen Challener (Redshrike), Johannes Sjölund (wulax)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt)
 - **Sources:** <http://opengameart.org/content/lpc-revised-character-basics>, <https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>, <https://opengameart.org/content/lpc-expanded-simple-shirts>
@@ -59,7 +59,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Frock coat
 
-- **Used for:** Devika, Rufus, Kofi, Blue-black bob and lab coat, Silver hair and long coat
+- **Used for:** Dark bun and wine coat, Ginger curls and round glasses, Kofi, Blue-black bob and lab coat, Silver hair and long coat
 - **Artists:** bluecarrot16
 - **Original licences:** [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - **Sources:** <https://opengameart.org/content/lpc-pirates>
@@ -67,7 +67,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Formal Pants
 
-- **Used for:** Devika
+- **Used for:** Dark bun and wine coat
 - **Artists:** bluecarrot16, JaidynReiman, ElizaWy, Johannes Sjölund (wulax), Stephen Challener (Redshrike)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <https://opengameart.org/content/lpc-2-characters>, <https://opengameart.org/content/lpc-gentleman>, <https://opengameart.org/content/lpc-expanded-pants>
@@ -76,7 +76,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Basic Shoes
 
-- **Used for:** Devika, Rufus, Blue-black bob and lab coat, Swept hair and green coat, Silver hair and long coat, Messy brown hair and sunset jacket, Red beard, shades and cream suit
+- **Used for:** Dark bun and wine coat, Ginger curls and round glasses, Blue-black bob and lab coat, Swept hair and green coat, Silver hair and long coat, Fred Again, Hugel
 - **Artists:** JaidynReiman, bluecarrot16, Johannes Sjölund (wulax), Joe White
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <http://opengameart.org/content/lpc-clothing-updates>, <https://opengameart.org/content/lpc-expanded-socks-shoes>
@@ -85,7 +85,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Human Male
 
-- **Used for:** Rufus, Kofi, Swept hair and green coat, Silver hair and long coat, Messy brown hair and sunset jacket, Red beard, shades and cream suit
+- **Used for:** Ginger curls and round glasses, Kofi, Swept hair and green coat, Silver hair and long coat, Fred Again, Hugel
 - **Artists:** bluecarrot16, Benjamin K. Smith (BenCreating), Stephen Challener (Redshrike)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-character-bases>
@@ -94,7 +94,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Curly short 2
 
-- **Used for:** Rufus
+- **Used for:** Ginger curls and round glasses
 - **Artists:** ElizaWy
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt)
 - **Sources:** <https://github.com/ElizaWy/LPC/tree/main/Characters/Hair>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>
@@ -102,7 +102,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Round Glasses
 
-- **Used for:** Rufus
+- **Used for:** Ginger curls and round glasses
 - **Artists:** bluecarrot16, Thane Brimhall (pennomi), laetissima
 - **Original licences:** [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/clothing-facial-features-and-ui-elements>, <https://opengameart.org/content/lpc-gentleman>
@@ -110,7 +110,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Longsleeve 2 Buttoned
 
-- **Used for:** Rufus, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat, Red beard, shades and cream suit
+- **Used for:** Ginger curls and round glasses, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat, Hugel
 - **Artists:** ElizaWy, JaidynReiman, Stephen Challener (Redshrike), Johannes Sjölund (wulax)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt)
 - **Sources:** <http://opengameart.org/content/lpc-revised-character-basics>, <https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>, <https://opengameart.org/content/lpc-expanded-simple-shirts>
@@ -119,7 +119,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Pants
 
-- **Used for:** Rufus, Noor, Kofi, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat, Messy brown hair and sunset jacket, Red beard, shades and cream suit
+- **Used for:** Ginger curls and round glasses, Noor, Kofi, Blue-black bob and lab coat, Swept hair and green coat, Side braid and teal coat, Silver hair and long coat, Fred Again, Hugel
 - **Artists:** bluecarrot16, JaidynReiman, ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike), Joe White
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <https://opengameart.org/content/lpc-expanded-pants>, <http://opengameart.org/content/lpc-clothing-updates>
@@ -137,7 +137,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Collared coat
 
-- **Used for:** Noor, Swept hair and green coat, Side braid and teal coat, Red beard, shades and cream suit
+- **Used for:** Noor, Swept hair and green coat, Side braid and teal coat, Hugel
 - **Artists:** bluecarrot16
 - **Original licences:** [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/lpc-gentleman>, <https://opengameart.org/content/lpc-pirates>
@@ -171,7 +171,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Medium Beard
 
-- **Used for:** Kofi, Red beard, shades and cream suit
+- **Used for:** Kofi, Hugel
 - **Artists:** ElizaWy
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt)
 - **Sources:** <https://github.com/ElizaWy/LPC/tree/main/Characters/Hair>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>
@@ -213,7 +213,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Bedhead
 
-- **Used for:** Messy brown hair and sunset jacket
+- **Used for:** Fred Again
 - **Artists:** JaidynReiman, Manuel Riecke (MrBeast)
 - **Original licences:** [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles>, <https://opengameart.org/content/lpc-expanded-hair>
@@ -221,7 +221,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### 5 O'clock Shadow
 
-- **Used for:** Messy brown hair and sunset jacket
+- **Used for:** Fred Again
 - **Artists:** JaidynReiman, Thane Brimhall (pennomi), laetissima
 - **Original licences:** [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/lpc-base-character-expressions>
@@ -230,7 +230,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Longsleeve
 
-- **Used for:** Messy brown hair and sunset jacket
+- **Used for:** Fred Again
 - **Artists:** JaidynReiman, Johannes Sjölund (wulax)
 - **Original licences:** [OGA-BY 3.0](https://static.opengameart.org/OGA-BY-3.0.txt), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/lpc-medieval-fantasy-character-sprites>, <http://opengameart.org/content/lpc-clothing-updates>, <https://opengameart.org/content/lpc-revised-character-basics>, <https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>, <https://opengameart.org/content/lpc-expanded-simple-shirts>
@@ -239,7 +239,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Cowlick
 
-- **Used for:** Red beard, shades and cream suit
+- **Used for:** Hugel
 - **Artists:** ElizaWy, bluecarrot16
 - **Original licences:** [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - **Sources:** <https://opengameart.org/content/lpc-hair>, <https://github.com/ElizaWy/LPC/blob/main/Characters/Hair>, <https://opengameart.org/content/lpc-expanded-sit-run-jump-more>
@@ -248,7 +248,7 @@ The characters in this folder are built from open-licensed pixel art made for th
 
 ### Shades
 
-- **Used for:** Red beard, shades and cream suit
+- **Used for:** Hugel
 - **Artists:** JaidynReiman, Thane Brimhall (pennomi), laetissima
 - **Original licences:** [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 - **Sources:** <https://opengameart.org/content/lpc-base-character-expressions>

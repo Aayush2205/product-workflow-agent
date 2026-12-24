@@ -10,7 +10,7 @@ const jobs = new Map(), saved = new Map(), cast = new Map(), running = new Map()
 const agents = () => [...BUILT_IN.map(a => ({ ...a, ...saved.get(a.id), builtIn: true })), ...[...saved.values()].filter(a => !BUILT_IN.some(b => b.id === a.id))];
 const sorted = () => [...jobs.values()].sort((a, b) => b.created - a.created);
 // The benches in order: the manager, every agent, then any deleted agent this job still uses.
-const desks = () => { const f = [{ id: "manager", name: "Manager" }, ...agents()]; for (const s of jobs.get(sel)?.steps || []) if (!f.some(x => x.id === s.agent)) f.push({ id: s.agent, name: s.name }); return f.map(x => { const c = cast.get(x.id) || {}; return { ...x, hero: c.name || HEROES[x.id]?.hero || x.name, look: c.look || "", pic: c.pic || "", songs: String(c.songs || "").split("\n").map(t => t.trim().slice(0, 80)).filter(Boolean).slice(0, 20) }; }); };
+const desks = () => { const f = [{ id: "manager", name: "Manager" }, ...agents()]; for (const s of jobs.get(sel)?.steps || []) if (!f.some(x => x.id === s.agent)) f.push({ id: s.agent, name: s.name }); return f.map(x => { const c = cast.get(x.id) || {}; return { ...x, hero: c.name || HEROES[x.id]?.hero || x.name, look: c.look || "", pic: c.pic || "", songs: (c.songs ?? HEROES[x.id]?.songs?.join("\n") ?? "").split("\n").map(t => t.trim().slice(0, 80)).filter(Boolean).slice(0, 20) }; }); };
 const heroOf = id => desks().find(f => f.id === id)?.hero || "this agent";
 const boss = () => esc(heroOf("manager"));
 const nowAt = j => j?.steps.find(s => s.status === "todo" || s.status === "review")?.agent;

@@ -2,7 +2,7 @@
 
 A pixel art lab where a small team of AI agents takes a product idea from analysis to test cases. You stay in charge: nothing moves to the next agent until you approve or skip the step.
 
-![The lab: a manager's bench at the top, three specialist benches below, and a cat chasing a mouse](docs/lab.png)
+![The lab: Fred Again playing at the DJ booth while Hugel and Kofi mix chemicals, Noor dances and the cat naps on the speaker](docs/lab.png)
 
 ## What it does
 
@@ -10,8 +10,8 @@ You describe what you need, such as "find where new investors drop off, write a 
 
 | Character | Job |
 |---|---|
-| **Devika**, Manager | Splits your request into jobs and gives each step to the right person |
-| **Rufus**, Analysis | Finds the main problem in your numbers and suggests likely causes |
+| **Fred Again**, Manager | Splits your request into jobs and gives each step to the right person |
+| **Hugel**, Analysis | Finds the main problem in your numbers and suggests likely causes |
 | **Noor**, PRD | Turns the approved analysis into a product requirements document |
 | **Kofi**, Test cases | Writes test cases from the approved PRD |
 
@@ -21,9 +21,9 @@ You can rename the crew, use your own pictures, change their instructions or add
 
 ```mermaid
 flowchart LR
-  You([Your request]) --> Devika[Devika plans the job]
-  Devika --> Rufus[Rufus: analysis]
-  Rufus --> A{You approve}
+  You([Your request]) --> Fred[Fred Again plans the job]
+  Fred --> Hugel[Hugel: analysis]
+  Hugel --> A{You approve}
   A --> Noor[Noor: PRD]
   Noor --> B{You approve}
   B --> Kofi[Kofi: test cases]
@@ -84,5 +84,6 @@ The pictures in `crew/` are shared under [CC BY-SA 3.0](https://creativecommons.
 
 ## Good to know
 
+- Fred Again and Hugel are a fan tribute to two DJs. This project isn't connected to or endorsed by them.
 - Claude can make mistakes. Review every step, especially anything about regulations or disclosures.
 - The sample numbers are made up. Don't paste confidential company data unless you're allowed to.

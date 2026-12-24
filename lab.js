@@ -1,11 +1,17 @@
 // The lab: one room in pixel art, a bench and a character for each agent. Drawing and movement only, no Claude calls.
-const HEROES = { manager: { hero: "Devika" }, analysis: { hero: "Rufus" }, prd: { hero: "Noor" }, tests: { hero: "Kofi" } };
+// The starting crew. `look` is one of LOOKS; anyone with `songs` is a DJ.
+const HEROES = {
+  manager: { hero: "Fred Again", look: "sunset", songs: ["Delilah (pull me out of this)", "Marea (we've lost dancing)", "Turn On The Lights again..", "Danielle (smile on my face)", "Jungle", "leavemealone"] },
+  analysis: { hero: "Hugel", look: "cream", songs: ["Morenita", "I Adore You", "Stay High", "Forever", "Jamaican (Bam Bam)", "Movin' to the Sun"] },
+  prd: { hero: "Noor", look: "prd" },
+  tests: { hero: "Kofi", look: "tests" }
+};
 const LOOKS = { manager: "Dark bun and wine coat", analysis: "Ginger curls and round glasses", prd: "Messy waves and orange scarf", tests: "Twists, beard and lab coat", other: "Blue-black bob and lab coat", parted: "Swept hair and green coat", braid: "Side braid and teal coat", silver: "Silver hair and long coat", sunset: "Messy brown hair and sunset jacket", cream: "Red beard, shades and cream suit" };
 // The colour of the role on each nameplate.
 const ROLE = { manager: "#8a2b3a", analysis: "#12666f", prd: "#34408c", tests: "#8a4310", other: "#4a5a2b" };
 // Agents you add start with one of the four spare looks.
 const SPARE = ["other", "parted", "braid", "silver"];
-const lookFor = f => Object.hasOwn(LOOKS, f.look) ? f.look : HEROES[f.id] ? f.id : SPARE[sum(f.id) % SPARE.length];
+const lookFor = f => Object.hasOwn(LOOKS, f.look) ? f.look : HEROES[f.id]?.look || SPARE[sum(f.id) % SPARE.length];
 
 // Room size in art pixels. The manager has the raised bench at the top; specialists stand below in work order, three to a row.
 const W = 288, WALL = 64, LANE0 = 78, TOP = 112, FIRST = 198, ROW = 86, GAPS = [96, 192], TICK = 90;

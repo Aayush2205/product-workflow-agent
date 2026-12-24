@@ -3,16 +3,16 @@ const CREDITS = [
  {
   "name": "Body Color",
   "for": [
-   "Devika",
-   "Rufus",
+   "Dark bun and wine coat",
+   "Ginger curls and round glasses",
    "Noor",
    "Kofi",
    "Blue-black bob and lab coat",
    "Swept hair and green coat",
    "Side braid and teal coat",
    "Silver hair and long coat",
-   "Messy brown hair and sunset jacket",
-   "Red beard, shades and cream suit"
+   "Fred Again",
+   "Hugel"
   ],
   "authors": [
    "Benjamin K. Smith (BenCreating)",
@@ -56,7 +56,7 @@ const CREDITS = [
  {
   "name": "Human Female",
   "for": [
-   "Devika",
+   "Dark bun and wine coat",
    "Noor",
    "Blue-black bob and lab coat",
    "Side braid and teal coat"
@@ -82,7 +82,7 @@ const CREDITS = [
  {
   "name": "Bangs bun",
   "for": [
-   "Devika"
+   "Dark bun and wine coat"
   ],
   "authors": [
    "ElizaWy",
@@ -103,7 +103,7 @@ const CREDITS = [
  {
   "name": "Longsleeve 2 VNeck",
   "for": [
-   "Devika",
+   "Dark bun and wine coat",
    "Noor",
    "Kofi",
    "Blue-black bob and lab coat"
@@ -130,8 +130,8 @@ const CREDITS = [
  {
   "name": "Frock coat",
   "for": [
-   "Devika",
-   "Rufus",
+   "Dark bun and wine coat",
+   "Ginger curls and round glasses",
    "Kofi",
    "Blue-black bob and lab coat",
    "Silver hair and long coat"
@@ -150,7 +150,7 @@ const CREDITS = [
  {
   "name": "Formal Pants",
   "for": [
-   "Devika"
+   "Dark bun and wine coat"
   ],
   "authors": [
    "bluecarrot16",
@@ -178,13 +178,13 @@ const CREDITS = [
  {
   "name": "Basic Shoes",
   "for": [
-   "Devika",
-   "Rufus",
+   "Dark bun and wine coat",
+   "Ginger curls and round glasses",
    "Blue-black bob and lab coat",
    "Swept hair and green coat",
    "Silver hair and long coat",
-   "Messy brown hair and sunset jacket",
-   "Red beard, shades and cream suit"
+   "Fred Again",
+   "Hugel"
   ],
   "authors": [
    "JaidynReiman",
@@ -210,12 +210,12 @@ const CREDITS = [
  {
   "name": "Human Male",
   "for": [
-   "Rufus",
+   "Ginger curls and round glasses",
    "Kofi",
    "Swept hair and green coat",
    "Silver hair and long coat",
-   "Messy brown hair and sunset jacket",
-   "Red beard, shades and cream suit"
+   "Fred Again",
+   "Hugel"
   ],
   "authors": [
    "bluecarrot16",
@@ -238,7 +238,7 @@ const CREDITS = [
  {
   "name": "Curly short 2",
   "for": [
-   "Rufus"
+   "Ginger curls and round glasses"
   ],
   "authors": [
    "ElizaWy"
@@ -255,7 +255,7 @@ const CREDITS = [
  {
   "name": "Round Glasses",
   "for": [
-   "Rufus"
+   "Ginger curls and round glasses"
   ],
   "authors": [
    "bluecarrot16",
@@ -275,11 +275,11 @@ const CREDITS = [
  {
   "name": "Longsleeve 2 Buttoned",
   "for": [
-   "Rufus",
+   "Ginger curls and round glasses",
    "Swept hair and green coat",
    "Side braid and teal coat",
    "Silver hair and long coat",
-   "Red beard, shades and cream suit"
+   "Hugel"
   ],
   "authors": [
    "ElizaWy",
@@ -303,15 +303,15 @@ const CREDITS = [
  {
   "name": "Pants",
   "for": [
-   "Rufus",
+   "Ginger curls and round glasses",
    "Noor",
    "Kofi",
    "Blue-black bob and lab coat",
    "Swept hair and green coat",
    "Side braid and teal coat",
    "Silver hair and long coat",
-   "Messy brown hair and sunset jacket",
-   "Red beard, shades and cream suit"
+   "Fred Again",
+   "Hugel"
   ],
   "authors": [
    "bluecarrot16",
@@ -366,7 +366,7 @@ const CREDITS = [
    "Noor",
    "Swept hair and green coat",
    "Side braid and teal coat",
-   "Red beard, shades and cream suit"
+   "Hugel"
   ],
   "authors": [
    "bluecarrot16"
@@ -452,7 +452,7 @@ const CREDITS = [
   "name": "Medium Beard",
   "for": [
    "Kofi",
-   "Red beard, shades and cream suit"
+   "Hugel"
   ],
   "authors": [
    "ElizaWy"
@@ -553,7 +553,7 @@ const CREDITS = [
  {
   "name": "Bedhead",
   "for": [
-   "Messy brown hair and sunset jacket"
+   "Fred Again"
   ],
   "authors": [
    "JaidynReiman",
@@ -572,7 +572,7 @@ const CREDITS = [
  {
   "name": "5 O'clock Shadow",
   "for": [
-   "Messy brown hair and sunset jacket"
+   "Fred Again"
   ],
   "authors": [
    "JaidynReiman",
@@ -593,7 +593,7 @@ const CREDITS = [
  {
   "name": "Longsleeve",
   "for": [
-   "Messy brown hair and sunset jacket"
+   "Fred Again"
   ],
   "authors": [
    "JaidynReiman",
@@ -619,7 +619,7 @@ const CREDITS = [
  {
   "name": "Cowlick",
   "for": [
-   "Red beard, shades and cream suit"
+   "Hugel"
   ],
   "authors": [
    "ElizaWy",
@@ -640,7 +640,7 @@ const CREDITS = [
  {
   "name": "Shades",
   "for": [
-   "Red beard, shades and cream suit"
+   "Hugel"
   ],
   "authors": [
    "JaidynReiman",
